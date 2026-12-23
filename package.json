@@ -1,6 +1,6 @@
 {
   "name": "diazcomptabilite",
-  "version": "1.51.0",
+  "version": "1.52.0",
   "description": "Scan bills and see what you can deduct as a self-employed person in Belgium",
   "main": "electron/main.js",
   "author": "luchianul",
@@ -8,7 +8,7 @@
   "private": true,
   "scripts": {
     "vendor": "node scripts/vendor.js",
-    "test": "node test/parse.test.js && node test/ubl.test.js && node test/sync.test.js",
+    "test": "node test/parse.test.js && node test/ubl.test.js && node test/sync.test.js && node test/biz.test.js",
     "start": "npm run vendor && electron .",
     "build:win": "npm run vendor && electron-builder --win --x64 --publish never",
     "build:android": "npm run vendor && cap sync android"
@@ -61,12 +61,14 @@
     "@capacitor/filesystem": "^9.0.0",
     "@capacitor/share": "^9.0.2",
     "@capgo/capacitor-updater": "9.1.1",
+    "@expo-google-fonts/inter": "^0.4.3",
     "@tesseract.js-data/eng": "1.0.0",
     "@tesseract.js-data/fra": "1.0.0",
     "@tesseract.js-data/nld": "1.0.0",
     "@xmldom/xmldom": "^0.9.12",
     "electron": "^45.7.0",
     "electron-builder": "^26.18.0",
+    "jspdf": "^4.2.1",
     "pdfjs-dist": "3.11.174",
     "tesseract.js": "^7.0.0"
   },

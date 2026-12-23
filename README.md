@@ -15,6 +15,10 @@ Go to **Releases** and take:
 - **Android:** the app part updates itself from the release (`diazcomptabilite-web-*.zip`), used the next time the app opens. Only when the Android shell changes (`nativeLevel` in package.json) the app shows a button to download the new APK.
 - **Portable exe:** shows a banner with a link to the new installer.
 
+## Quotes, invoices, job sites, planning
+
+Clients, quotes (French or Dutch PDF), deposit / progress / final invoices, credit notes, a price list, purchases and hours per job site with its profit, and a week planning. An issued invoice goes into Income by itself. For business clients the app also saves the e-invoice (Peppol BIS Billing 3.0 XML); it does not send it: use a Peppol service for that. Code: `www/bizcalc.js` (sums, e-invoice), `www/bizpdf.js` (PDF), `www/biz.js` (screens).
+
 ## Reading bills
 
 - **With an Anthropic API key** (Settings → *Bill reading settings*): the bill is read by Claude. Best quality, also for photos of crumpled receipts. Costs usually less than €0.01 per bill, billed by Anthropic to your key. The key stays on the device.

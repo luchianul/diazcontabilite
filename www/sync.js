@@ -46,6 +46,18 @@
     return { ...newer, m, del, sheetMonth: lp.sheetMonth || rp.sheetMonth };
   }
 
+  /* clients, quotes, invoices, job sites, planning: per row, the newest change wins */
+  const BIZ = ["clients", "prices", "quotes", "invs", "sites", "team", "plan"];
+  function mergeBiz(a, b, del) {
+    const out = {};
+    for (const k of BIZ) {
+      const m = new Map();
+      for (const x of [...((a || {})[k] || []), ...((b || {})[k] || [])]) { const c = m.get(x.id); if (!c || (x.u || 0) > (c.u || 0)) m.set(x.id, x); }
+      out[k] = [...m.values()].filter(x => !(del[x.id] && del[x.id] >= (x.u || 0))).sort((p, q) => q.id - p.id);
+    }
+    return out;
+  }
+
   function merge(local, remote) {
     const del = { ...(local.del || {}) };
     for (const [k, v] of Object.entries(remote.del || {})) del[k] = Math.max(del[k] || 0, v);
@@ -65,14 +77,15 @@
     const lv = local.priv || { u: 0 }, rv = remote.priv;
     let priv = rv && (rv.u || 0) > (lv.u || 0) ? rv : local.priv;
     if (priv && (lv.spent || (rv && rv.spent))) priv = { ...priv, spent: mergeList(lv.spent, rv && rv.spent, del) };
-    return { items, income, del, set, setU, plati, tax, priv };
+    const biz = mergeBiz(local.biz, remote.biz, del);
+    return { items, income, del, set, setU, plati, tax, priv, biz };
   }
 
   /* what is sent to the other device: never the API key */
   function outgoing(st) {
     const set = { ...st.set };
     for (const k of LOCAL_ONLY) delete set[k];
-    return { items: st.items, income: st.income, del: st.del || {}, set, setU: st.setU || 0, plati: st.plati, tax: st.tax, priv: st.priv };
+    return { items: st.items, income: st.income, del: st.del || {}, set, setU: st.setU || 0, plati: st.plati, tax: st.tax, priv: st.priv, biz: mergeBiz(st.biz, null, st.del || {}) };
   }
 
   const changes = (before, after) => {

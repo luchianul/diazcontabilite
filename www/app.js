@@ -37,9 +37,12 @@ const fmtD=d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(d||""))return d||"";
  if(DFl!==I18N.locale){DFl=I18N.locale;DF=new Intl.DateTimeFormat(DFl,{day:"numeric",month:"short",year:"numeric"});DFc=new Map()}
  let r=DFc.get(d);if(r===undefined){r=DF.format(new Date(d+"T12:00:00"));DFc.set(d,r)}return r};
 const KEY="diazcomptabilite.v1";
-const SET_KEYS=["company","vatStatus","carType","carCustom","communal","apiKey","model","engine","myVat","platiUrl","homeM2","homeM2T","homePct","telPct","netPct","carPro"];
-let st={set:{homeM2:"",homeM2T:"",homePct:"15",telPct:"75",netPct:"80",carPro:"100",platiUrl:"",myVat:"",vatStatus:"reg",carType:"100",carCustom:75,rate:"0.50",apiKey:"",model:"claude-sonnet-5-5",engine:"auto",year:String(new Date().getFullYear())},items:[],income:[],del:{},setU:0};
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.items)st={set:{...st.set,...s.set},items:s.items,income:s.income||[],del:s.del||{},setU:s.setU||0,plati:s.plati,tax:s.tax,priv:s.priv}}catch(e){}
+// your details printed on quotes and invoices
+const DOC_KEYS=["fAddr","fZip","fCity","fTel","fMail","fIban","payDays","quoteDays","lastInv","docFoot"];
+const SET_KEYS=["company","vatStatus","carType","carCustom","communal","apiKey","model","engine","myVat","platiUrl","homeM2","homeM2T","homePct","telPct","netPct","carPro",...DOC_KEYS];
+const emptyBiz=()=>Object.fromEntries(AcBiz.LISTS.map(k=>[k,[]]));
+let st={biz:emptyBiz(),set:{payDays:"30",quoteDays:"30",homeM2:"",homeM2T:"",homePct:"15",telPct:"75",netPct:"80",carPro:"100",platiUrl:"",myVat:"",vatStatus:"reg",carType:"100",carCustom:75,rate:"0.50",apiKey:"",model:"claude-sonnet-5-5",engine:"auto",year:String(new Date().getFullYear())},items:[],income:[],del:{},setU:0};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.items)st={set:{...st.set,...s.set},items:s.items,income:s.income||[],del:s.del||{},setU:s.setU||0,plati:s.plati,tax:s.tax,priv:s.priv,biz:{...emptyBiz(),...s.biz}}}catch(e){}
 st.items.forEach((x,i)=>{if(!x.id)x.id=Date.now()-i});
 // new year: if you were looking at last year (the year it was), move on to the new year by itself; nothing is deleted
 try{const cy=String(new Date().getFullYear()),seen=localStorage.getItem("diazcomptabilite.yearSeen");if(seen&&seen!==cy&&st.set.year===seen)st.set.year=cy;localStorage.setItem("diazcomptabilite.yearSeen",cy)}catch(e){}
@@ -197,26 +200,26 @@ function fillYears(){
  $("year").value=st.set.year;
 }
 $("year").addEventListener("change",()=>{st.set.year=$("year").value;save();route()});
-const VIEWS=["home","scan","expenses","income","plati","tax","soc","priv","more","settings"];
+const VIEWS=["home","quotes","sites","plan","clients","scan","expenses","income","plati","tax","soc","priv","more","settings"];
 let view="home",prevView="",navDepth=0;
 function route(){
- const h=location.hash.slice(1);view=VIEWS.includes(h)?h:"home";
+ const h=location.hash.slice(1).split("/")[0];view=VIEWS.includes(h)?h:"home";
  for(const v of VIEWS)$("v-"+v).hidden=v!==view;
  $("meSide").classList.toggle("on",view==="settings");
- for(const a of document.querySelectorAll("nav.pills a"))a.classList.toggle("on",a.dataset.v===view||(a.dataset.v==="more"&&["plati","tax","soc","priv","settings"].includes(view)));
+ for(const a of document.querySelectorAll("nav.pills a"))a.classList.toggle("on",a.dataset.v===view||(a.dataset.v==="more"&&["quotes","sites","plan","clients","plati","tax","soc","priv","settings"].includes(view)));
  $("title").classList.toggle("home",view==="home");document.body.dataset.view=view;
  for(const a of document.querySelectorAll("#drNav a"))a.classList.toggle("on",a.dataset.v===view);
  navDepth=prevView&&prevView!==view?navDepth+1:navDepth;prevView=view;
  if(view==="home"){const h=new Date().getHours();$("title").textContent=t(h<12?"gm":h<18?"ga":"ge");const dl=new Date().toLocaleDateString(I18N.locale,{weekday:"long",day:"numeric",month:"long",year:"numeric"});$("hdate").textContent=dl.charAt(0).toUpperCase()+dl.slice(1);$("sub").textContent=st.set.company?t("greetSubCo",{c:st.set.company,y:st.set.year==="all"?t("allYears").toLowerCase():st.set.year}):t("greetSub",{y:st.set.year==="all"?t("allYears").toLowerCase():st.set.year});$("sub").hidden=false}
  else{$("title").textContent=t($("v-"+view).dataset.title);$("sub").hidden=true}
- $("year").hidden=["scan","settings","plati","tax","soc","priv","more"].includes(view);
+ $("year").hidden=["quotes","sites","plan","clients","scan","settings","plati","tax","soc","priv","more"].includes(view);
  render();window.scrollTo(0,0);
 }
 addEventListener("hashchange",route);
 /* phone: side menu with every page, and a Back button on each page */
 {
  const dr=$("drawer"),nav=$("drNav");
- for(const a of document.querySelectorAll("nav.pills a:not(.onlym)")){const c=a.cloneNode(true);c.classList.remove("xm","on");c.removeAttribute("id");for(const x of c.querySelectorAll("[id]"))x.id=x.id+"D";nav.appendChild(c)}
+ for(const a of document.querySelectorAll("nav.pills a:not(.onlym),nav.pills .nsec")){const c=a.cloneNode(true);c.classList.remove("xm","on");c.removeAttribute("id");for(const x of c.querySelectorAll("[id]"))x.id=x.id+"D";nav.appendChild(c)}
  const se=document.createElement("a");se.href="#settings";se.dataset.v="settings";se.innerHTML=$("meSide").querySelector("svg").outerHTML+`<span data-i="settings">${esc(t("settings"))}</span>`;nav.appendChild(se);
  const open=()=>{dr.hidden=false;$("verDr").textContent=$("verSide").textContent},close=()=>{dr.hidden=true};
  $("hamb").addEventListener("click",open);$("drClose").addEventListener("click",close);
@@ -224,7 +227,7 @@ addEventListener("hashchange",route);
  addEventListener("keydown",e=>{if(e.key==="Escape"&&!dr.hidden)close()});
  $("backB").addEventListener("click",()=>{if(navDepth>0){navDepth-=2;history.back()}else location.hash="#home"});
 }
-function render(){badges();chkBadges();if(view==="home")home();if(view==="expenses")expTable();if(view==="income")incTable();if(view==="settings"){rulesTable();palView()}if(view==="plati"){platiView();platiPull()}if(view==="tax")taxView();if(view==="soc")socView();if(view==="priv")privView()}
+function render(){badges();chkBadges();if(view==="home")home();if(view==="expenses")expTable();if(view==="income")incTable();if(view==="settings"){rulesTable();palView()}if(view==="plati"){platiView();platiPull()}if(view==="tax")taxView();if(view==="soc")socView();if(view==="priv")privView();if(window.Biz)Biz.render(view)}
 
 /* ---------- home ---------- */
 const PAL=[["#8fb0ff","#4f7cff","#3557c7"],["#cdbcff","#9b7bff","#6f50d6"],["#8be3f7","#38bdf8","#1d8fc0"],["#ffadc8","#ff5c8a","#c93c66"],["#8ef0c9","#22c38e","#178f67"],["#ffdc95","#fbbf24","#c48f0f"],["#d5dbe7","#94a3b8","#64748b"]];
@@ -398,6 +401,7 @@ function setMode(m){
  mode=m;$("tExp").classList.toggle("on",m==="exp");$("tInc").classList.toggle("on",m==="inc");
  for(const e of document.querySelectorAll(".xo"))e.hidden=m!=="exp";
  for(const e of document.querySelectorAll(".xi"))e.hidden=m!=="inc";
+ if(window.Biz)Biz.siteOpts(+$("fSite").value||0);
  $("lVendor").textContent=t(m==="exp"?"vendor":"client");
  if(!editing&&!$("total").value)$("fPaid").value=m==="exp"?"1":"0";
  formLabels();preview();checkDup();
@@ -411,7 +415,7 @@ $("tInc").addEventListener("click",()=>{if(!editing)setMode("inc")});
 function cur(){
  const o={inv:$("inv").value.trim(),date:$("date").value,total:$("total").value,vat:$("vat").value||0,desc:$("desc").value.trim()};
  o.paid=$("fPaid").value==="1";o.due=$("fDue").value;
- if(mode==="exp"){const r={...o,vendor:$("vendor").value.trim(),pro:$("pro").value,cat:$("cat").value};if(r.cat==="gift")r.small=$("small").checked;return r}
+ if(mode==="exp"){const r={...o,vendor:$("vendor").value.trim(),pro:$("pro").value,cat:$("cat").value,site:+$("fSite").value||0};if(r.cat==="gift")r.small=$("small").checked;return r}
  return{...o,client:$("vendor").value.trim()};
 }
 function preview(){
@@ -516,11 +520,15 @@ async function showDoc(id){
   }else if(/pdf/.test(d.type)){await pdfInto(box,new Uint8Array(await d.blob.arrayBuffer()))}
   else{const im=document.createElement("img");im.src=URL.createObjectURL(d.blob);box.appendChild(im)}
  }catch(e){box.innerHTML=`<p class="empty">${esc(t("docBad"))}</p>`}
- $("dvSave").onclick=async()=>{if(!file)return;
-  if(native()){try{const {Filesystem,Share}=window.Capacitor.Plugins;const data=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(",")[1]);f.readAsDataURL(file)});
-   const w=await Filesystem.writeFile({path:fname,data,directory:"CACHE"});await Share.share({title:fname,url:w.uri,dialogTitle:fname})}catch(e){}return}
-  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+ $("dvSave").onclick=()=>{if(file)fileOut(file,fname)};
 }
+async function fileOut(file,fname){
+ if(native()){try{const {Filesystem,Share}=window.Capacitor.Plugins;const data=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(",")[1]);f.readAsDataURL(file)});
+  const w=await Filesystem.writeFile({path:fname,data,directory:"CACHE"});await Share.share({title:fname,url:w.uri,dialogTitle:fname})}catch(e){}return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+/* shows a PDF made here, with a Download / Share button */
+async function viewPdf(blob,fname){$("dvName").textContent=fname;const box=$("dvBody");box.innerHTML="";$("docView").hidden=false;document.body.classList.add("dvOn");$("dvSave").onclick=()=>fileOut(blob,fname);
+ try{await pdfInto(box,new Uint8Array(await blob.arrayBuffer()))}catch(e){box.innerHTML=`<p class="empty">${esc(t("docBad"))}</p>`}}
 const closeDoc=()=>{$("docView").hidden=true;$("dvBody").innerHTML="";document.body.classList.remove("dvOn")};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-doc]");if(b){e.preventDefault();e.stopPropagation();showDoc(+b.dataset.doc)}},true);
 $("dvClose").addEventListener("click",closeDoc);
@@ -559,7 +567,7 @@ function edit(m,id){
  clearForm();editing=id;setMode(m);
  $("vendor").value=x.vendor||x.client||"";$("date").value=x.date||"";$("total").value=x.total;$("vat").value=x.vat||0;
  $("inv").value=x.inv||"";$("desc").value=x.desc||"";
- if(m==="exp"){$("cat").value=x.cat;$("pro").value=x.pro;$("small").checked=x.small!==false;$("smallW").hidden=x.cat!=="gift"}
+ if(m==="exp"){$("cat").value=x.cat;$("pro").value=x.pro;$("small").checked=x.small!==false;$("smallW").hidden=x.cat!=="gift";if(window.Biz)Biz.siteOpts(x.site)}
  $("fPaid").value=isPaid(x)?"1":"0";$("fDue").value=x.due||"";
  formLabels();preview();checkDup();$("status").textContent="";
  location.hash="scan";
@@ -588,12 +596,13 @@ function mCard(m,x,name,sub,details){
  ${on?`<div class="m3">${details}</div><div class="m4">${docBtn(x.id)}<button class="mini" data-edit="${m}" data-id="${x.id}">${esc(t("edit"))}</button><button class="mini del" data-del="${m}" data-id="${x.id}">${esc(t("del"))}</button></div>`:""}</div>`}
 const mLine=(a,b)=>`<span>${a}</span><span>${b}</span>`;
 document.addEventListener("click",e=>{const r=e.target.closest(".mrow");if(!r||e.target.closest("button,a"))return;const k=r.dataset.mrow;mOpen=mOpen===k?null:k;if(view==="expenses")expTable();else if(view==="income")incTable()});
+const siteTag=x=>{const s=x.site&&st.biz.sites.find(y=>y.id===x.site);return s?`<br><a class="small" href="#sites/${s.id}">${esc(s.name)}</a>`:""};
 function expTable(){
  const L=expRows();let p=0,d=0,v=0;const mc=[],hasTwin=dupIndex(st.items);
  const rows=L.map(x=>{const r=calc(x);p+=+x.total||0;d+=r.dedAmt;v+=r.vatBack;const twin=hasTwin(x);
   if(NARROW.matches)mc.push(mCard("exp",x,x.vendor,fmtD(x.date)+" · "+catS(x.cat),(x.desc||x.inv?`<p>${esc(x.desc||"")}${x.inv?(x.desc?" · ":"")+"nr. "+esc(x.inv):""}</p>`:"")+(twin?`<p><span class="tag">${esc(t("dupTag"))}</span></p>`:"")+`<div class="mg">${mLine(esc(t("hRule")),Math.round(r.ded)+"% × "+esc(x.pro)+"%")}${mLine(esc(t("hDed")),"<b>"+eur(r.dedAmt)+"</b>")}${mLine(esc(t("hVat")),"<b>"+eur(r.vatBack)+"</b>")}</div>`));
   if(NARROW.matches)return"";
-  return`<tr data-id="${x.id}"><td>${esc(fmtD(x.date))}</td><td>${esc(x.vendor)}<br><small class="mute">${esc(x.desc)}${x.inv?" · nr. "+esc(x.inv):""}</small>${twin?`<br><span class="tag">${esc(t("dupTag"))}</span>`:""}</td><td><span class="chip">${esc(catS(x.cat))}</span></td><td class="n">${eur(+x.total)}</td><td>${payChip("exp",x)}</td><td class="n">${Math.round(r.ded)}% × ${esc(x.pro)}%</td><td class="n">${eur(r.dedAmt)}</td><td class="n">${eur(r.vatBack)}</td>${acts("exp",x.id)}</tr>`}).join("");
+  return`<tr data-id="${x.id}"><td>${esc(fmtD(x.date))}</td><td>${esc(x.vendor)}<br><small class="mute">${esc(x.desc)}${x.inv?" · nr. "+esc(x.inv):""}</small>${twin?`<br><span class="tag">${esc(t("dupTag"))}</span>`:""}</td><td><span class="chip">${esc(catS(x.cat))}</span>${siteTag(x)}</td><td class="n">${eur(+x.total)}</td><td>${payChip("exp",x)}</td><td class="n">${Math.round(r.ded)}% × ${esc(x.pro)}%</td><td class="n">${eur(r.dedAmt)}</td><td class="n">${eur(r.vatBack)}</td>${acts("exp",x.id)}</tr>`}).join("");
  $("eSpent").textContent=eur(p);$("eDed").textContent=eur(d);$("eVat").textContent=eur(v);$("eN").textContent=L.length;
  $("eTable").innerHTML=L.length?`<div class="scroll"><table class="stack"><thead><tr><th>${sortBtn(sortE,"date","hDate","e")}</th><th>${sortBtn(sortE,"vendor","hVendor","e")}</th><th>${esc(t("hCat"))}</th><th class="n">${sortBtn(sortE,"total","hTotal","e")}</th><th>${esc(t("fStatus"))}</th><th class="n">${esc(t("hRule"))}</th><th class="n">${esc(t("hDed"))}</th><th class="n">${esc(t("hVat"))}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div><div class="mlist">${mc.join("")}</div>`:`<p class="empty">${esc(t("emptyE"))} <a href="#scan">${esc(t("scanOne"))}</a>.</p>`;
  hitRow();
@@ -618,9 +627,12 @@ document.addEventListener("click",e=>{
  if(s){const o=s.dataset.t==="e"?sortE:sortI;if(o.k===s.dataset.sort)o.d*=-1;else{o.k=s.dataset.sort;o.d=s.dataset.sort==="date"||s.dataset.sort==="total"?-1:1}render();return}
  const pb=e.target.closest("[data-pay]");
  if(pb){const L=pb.dataset.pay==="exp"?st.items:st.income,x=L.find(y=>y.id===+pb.dataset.id);if(x){x.paid=!isPaid(x);x.paidOn=x.paid?today():"";x.u=Date.now();save();render()}return}
- const ed=e.target.closest("[data-edit]");if(ed){edit(ed.dataset.edit,+ed.dataset.id);return}
+ const ed=e.target.closest("[data-edit]");if(ed){
+  if(ed.dataset.edit==="inc"){const x=st.income.find(y=>y.id===+ed.dataset.id);if(x&&x.bid&&window.Biz&&Biz.openInv(x.bid))return}
+  edit(ed.dataset.edit,+ed.dataset.id);return}
  const del=e.target.closest("[data-del]");
  if(del){const L=del.dataset.del==="exp"?st.items:st.income,i=L.findIndex(x=>x.id===+del.dataset.id);
+  if(i>=0&&L[i].bid&&st.biz.invs.some(v=>v.id===L[i].bid)){alert(t("bLocked",{n:L[i].inv}));return}
   if(i>=0&&confirm(t("delQ",{name:L[i].vendor||L[i].client||t("thisItem"),amt:eur(+L[i].total)}))){st.del[L[i].id]=Date.now();L.splice(i,1);save();render()}}
 });
 
@@ -651,7 +663,8 @@ $("restore").addEventListener("change",async e=>{
  try{const d=JSON.parse(await f.text());
   if(d.app!=="diazcomptabilite"||!Array.isArray(d.items))throw 0;
   if(!confirm(t("restQ",{e:d.items.length,i:(d.income||[]).length})))return;
-  st={set:{...st.set,...d.set,apiKey:st.set.apiKey},items:d.items.map(x=>({...x,u:x.u||Date.now()})),income:(d.income||[]).map(x=>({...x,u:x.u||Date.now()})),del:d.del||{},setU:Date.now()};save();fillYears();loadSettings();$("sStatus").textContent=t("restOk");
+  st={set:{...st.set,...d.set,apiKey:st.set.apiKey},items:d.items.map(x=>({...x,u:x.u||Date.now()})),income:(d.income||[]).map(x=>({...x,u:x.u||Date.now()})),del:d.del||{},setU:Date.now(),plati:d.plati&&d.plati.m?{...d.plati,u:Date.now()}:st.plati,tax:d.tax?{...d.tax,u:Date.now()}:st.tax,priv:d.priv?{...d.priv,u:Date.now()}:st.priv,
+   biz:Object.fromEntries(AcBiz.LISTS.map(k=>[k,((d.biz||{})[k]||[]).map(x=>({...x,u:Date.now()}))]))};save();fillYears();loadSettings();render();$("sStatus").textContent=t("restOk");
  }catch(_){$("sStatus").textContent=t("restNo")}
 });
 
@@ -1249,7 +1262,7 @@ $("prForm").addEventListener("submit",e=>{e.preventDefault();const n=$("prN").va
 const lastDayM=k=>{const d=new Date(k+"-01T12:00:00");d.setMonth(d.getMonth()+1);d.setDate(0);return d.toLocaleDateString("sv-SE")};
 
 /* ---------- Wi-Fi sync PC <-> phone ---------- */
-function applyState(m){st.items=m.items;st.income=m.income;st.del=m.del;st.set=m.set;st.setU=m.setU;if(m.plati)st.plati=m.plati;if(m.tax)st.tax=m.tax;if(m.priv)st.priv=m.priv;saveRaw();fillYears();loadSettings();render()}
+function applyState(m){st.items=m.items;st.income=m.income;st.del=m.del;st.set=m.set;st.setU=m.setU;if(m.plati)st.plati=m.plati;if(m.tax)st.tax=m.tax;if(m.priv)st.priv=m.priv;if(m.biz)st.biz=m.biz;saveRaw();fillYears();loadSettings();render()}
 const isNative=()=>!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 if(D&&D.sync){
  $("syncPc").hidden=false;$("syncWeb").hidden=true;
@@ -1325,7 +1338,7 @@ if(D&&D.sync){
 
 /* ---------- Settings tabs: only one group of cards is shown at a time ---------- */
 {
- const G={palT:"look",profT:"firm",sitT:"firm",pctT:"firm",mailT:"inv",readT:"inv",pSheetT:"inv",drvT:"sync",nasT:"sync",syncT:"sync",dataT:"data",updT:"data",rulesT:"data"};
+ const G={palT:"look",profT:"firm",docT:"firm",sitT:"firm",pctT:"firm",mailT:"inv",readT:"inv",pSheetT:"inv",drvT:"sync",nasT:"sync",syncT:"sync",dataT:"data",updT:"data",rulesT:"data"};
  const cards=[...document.querySelectorAll("#v-settings>.card")];
  for(const c of cards){const h=c.querySelector("h2[data-i]");c.dataset.g=G[h&&h.dataset.i]||"data"}
  const pick=g=>{for(const b of document.querySelectorAll("#stabs button"))b.classList.toggle("on",b.dataset.g===g);
@@ -1442,5 +1455,7 @@ window.AcUI={
  onCheck(fn){$("updCheck").onclick=fn}
 };
 
+/* what the quotes / job sites screens (biz.js) use from here */
+window.AcApp={get st(){return st},get view(){return view},$,esc,eur,eur0,fmtD,today,addDays,save,render,calc,isPaid,payChip,pid,keepDoc,viewPdf,fileOut,norm,showRow};
 loadSettings();fillStatic();route();
 }

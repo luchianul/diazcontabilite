@@ -15,6 +15,11 @@ function copy(from, to) {
 copy(nm("pdfjs-dist/build/pdf.min.js"), out("pdf.min.js"));
 copy(nm("pdfjs-dist/build/pdf.worker.min.js"), out("pdf.worker.min.js"));
 
+// makes the quote and invoice PDFs, with a font that has every accent
+copy(nm("jspdf/dist/jspdf.umd.min.js"), out("jspdf.umd.min.js"));
+copy(nm("@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf"), out("inter-400.ttf"));
+copy(nm("@expo-google-fonts/inter/700Bold/Inter_700Bold.ttf"), out("inter-700.ttf"));
+
 copy(nm("tesseract.js/dist/tesseract.min.js"), out("tesseract/tesseract.min.js"));
 copy(nm("tesseract.js/dist/worker.min.js"), out("tesseract/worker.min.js"));
 

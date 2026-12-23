@@ -404,6 +404,7 @@
     for (const el of root.querySelectorAll("[data-ia]")) el.setAttribute("aria-label", t(el.dataset.ia));
   }
   window.I18N = {
+    add(o) { for (const k in o) ["en", "ro", "fr", "nl"].forEach((l, i) => { L[l][k] = o[k][i]; }); },
     t, apply, langs: ["en", "ro", "fr", "nl"], names: { en: "English", ro: "Română", fr: "Français", nl: "Nederlands" },
     get lang() { return lang; },
     get locale() { return LOCALE[lang]; },

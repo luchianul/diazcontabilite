@@ -172,6 +172,12 @@ nav.pills a.onlym{display:none}
  <div class="brand"><i class="lg"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M23 20H50a30 30 0 0 1 0 60H23zM33 30V70H50a20 20 0 0 0 0-40z"/><path fill="#3ec6a0" d="M37.500 56h6v9h-6zM46.500 48h6v17h-6zM55.500 39h6v26h-6z"/></svg></i><span><b>Diaz Comptabilité</b><small id="coSide"></small></span></div>
  <nav class="pills" aria-label="Main">
  <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-i="home">Home</span></a>
+ <span class="nsec xm" data-i="navWork"></span>
+ <a href="#quotes" data-v="quotes" class="xm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span data-i="bQuotes"></span></a>
+ <a href="#sites" data-v="sites" class="xm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18v-2a8 8 0 0 1 16 0v2M2 18h20v2H2zM10 8V5h4v3"/></svg><span data-i="bSites"></span></a>
+ <a href="#plan" data-v="plan" class="xm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3M13 14h3"/></svg><span data-i="bPlan"></span></a>
+ <a href="#clients" data-v="clients" class="xm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.5 2.500-6 6-6s6 2.500 6 6M16 4.500a3.500 3.500 0 0 1 0 6.500M17 14.500c2.500.500 4 2.700 4 5.500"/></svg><span data-i="bClients"></span></a>
+ <span class="nsec xm" data-i="navAcc"></span>
  <a href="#scan" data-v="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg><span data-i="scan">Scan</span></a>
  <a href="#expenses" data-v="expenses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span data-i="expenses">Expenses</span><b class="nb" id="nbE" hidden></b></a>
  <a href="#income" data-v="income"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-6 4 3 7-9M15 7h5v5"/></svg><span data-i="income">Income</span><b class="nb" id="nbI" hidden></b></a>
@@ -280,6 +286,12 @@ nav.pills a.onlym{display:none}
   <div class="card kpi lift o5"><div class="kh"><span data-i="kVat"></span><i class="ico g5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 8h.01M16 16h.01"/><circle cx="8" cy="8" r="2"/><circle cx="16" cy="16" r="2"/></svg></i></div><strong id="kVat">€0</strong><div class="kf"><b class="badge" id="b_vat" hidden></b><small id="kVatN"></small></div><svg class="spark" id="s_vat" aria-hidden="true"></svg></div>
   <div class="card kpi lift o6"><div class="kh"><span data-i="kSave"></span><i class="ico g6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 5 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8z"/></svg></i></div><strong id="kSave">€0</strong><div class="kf"><b class="badge" id="b_save" hidden></b><small id="kSaveN"></small></div><svg class="spark" id="s_save" aria-hidden="true"></svg></div>
  </div>
+ <div class="kbs hb" id="bizHome" hidden>
+  <a class="card kb lift" href="#quotes/quotes"><span data-i="hWait"></span><strong id="hbQ"></strong><small id="hbQN"></small></a>
+  <a class="card kb lift" href="#quotes/quotes"><span data-i="hToInv"></span><strong id="hbI"></strong><small id="hbIN"></small></a>
+  <a class="card kb lift" href="#sites"><span data-i="hRun"></span><strong id="hbS"></strong><small id="hbSN"></small></a>
+  <a class="card kb lift" href="#plan"><span data-i="hWeek"></span><strong id="hbW"></strong><small id="hbWN"></small></a>
+ </div>
  <div class="owe" id="owe" hidden>
   <a class="card lift" href="#soc" id="oweSoc"><span data-i="sCard"></span><strong id="oweSocA"></strong><small id="oweSocN"></small></a>
   <a class="card lift" href="#plati" id="owePl"><span data-i="pCard"></span><strong id="owePlA"></strong><small id="owePlN"></small></a>
@@ -352,6 +364,7 @@ nav.pills a.onlym{display:none}
     <label class="w xo smallg" id="smallW" hidden><input type="checkbox" id="small" checked> <span data-i="giftSmall"></span></label>
     <label><span data-i="fStatus"></span><select id="fPaid"><option value="1" data-i="stPaid"></option><option value="0" data-i="stUnpaid"></option></select></label>
     <label><span data-i="fDue"></span><input id="fDue" type="date"></label>
+    <label class="w xo" id="fSiteW" hidden><span data-i="bSite"></span><select id="fSite"></select></label>
     <label class="w"><span data-i="desc"></span><input id="desc"></label>
    </div>
    <div class="dup" id="dup" hidden role="alert">
@@ -655,6 +668,44 @@ button.chip{border:0;min-height:30px;cursor:pointer;font:inherit;font-size:13px;
 /* the "still to pay" row always fills its lines: 4 in a row, or 3 + 3 when unpaid invoices are shown too */
 @media(min-width:861px){.owe{display:flex;flex-wrap:wrap}.owe[hidden]{display:none}.owe a{flex:1 1 22%;box-sizing:border-box}.owe:has(:is(#oweIn,#oweOut):not([hidden])) a{flex-basis:30%}.owe a[hidden]{display:none}}
 </style>
+<style>
+/* ---- quotes, job sites, planning, clients ---- */
+.nsec{font-size:12px;font-weight:700;color:var(--mute);padding:14px 12px 4px}
+@media(min-width:861px){aside.side>.in{overflow-y:auto;scrollbar-width:thin}nav.pills{gap:1px}nav.pills a,aside .me{min-height:40px;flex:none}:root:not([data-palette]) .nsec{color:#8fa6bd}aside .me{margin-top:14px}aside .me+.ver{margin-top:auto;padding-top:10px}}
+@media(max-width:860px){nav.pills .nsec{display:none}.dnav .nsec{display:block}}
+textarea{font:inherit;color:inherit;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);resize:vertical}
+.dfoot{display:grid;gap:6px;margin-top:14px;font-size:14px;color:var(--mute)}.dfoot textarea{color:var(--ink)}
+.lnk{background:none;border:0;padding:0;min-height:0;font:inherit;color:var(--blue);cursor:pointer;text-align:left;text-decoration:none}.back{display:inline-block;margin:0 0 14px;font-weight:600;padding:6px 0}
+#v-quotes .card+.card,#qEd .acts{margin-top:14px}.bt tr.go{cursor:pointer}.bt tr.go:hover,.bt tr.go:focus-visible{background:var(--soft)}
+.pi{width:110px;text-align:end;min-height:38px;padding:0 10px}
+.brow{display:flex;justify-content:space-between;gap:16px;width:100%;text-align:left;margin-bottom:10px;padding:14px 18px;font:inherit;color:inherit;cursor:pointer;min-height:0}.brow span{display:grid;gap:2px}.brow small{color:var(--mute);font-weight:400}.r{text-align:right}.brow .r{flex:none}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.sec.del{color:var(--pink)}#qEd .sec,.wbar .sec,#v-sites .sec{border:1px solid var(--line);background:var(--card)}#qEd .card p a{color:var(--blue)}
+.lines{padding:18px}.avat{margin-bottom:10px}.avat label{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:600}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) 78px 104px 100px 100px 88px 104px auto;gap:8px;align-items:end;padding:8px 0;border-bottom:1px solid var(--line)}.noc .ln{grid-template-columns:minmax(0,1fr) 78px 104px 100px 88px 104px auto}
+.ln label{display:grid;gap:3px;min-width:0}.ln label span{font-size:12px;color:var(--mute)}.ln input,.ln select{width:100%;min-width:0;box-sizing:border-box;min-height:42px;padding:0 10px}.ln+.ln:not(.hd) label span{display:none}.ln.hd{grid-template-columns:minmax(0,1fr) auto}.ln.hd input{font-weight:700}.ln.hd+.ln label span{display:block!important}
+.ln .la{text-align:right;line-height:42px;font-variant-numeric:tabular-nums;white-space:nowrap}.ln .lc input{border-style:dashed}.mv{display:flex;gap:4px}.mv .mini{min-height:42px;min-width:34px;padding:0}
+.lines>.row{margin-top:14px}.tot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:16px}.tot label{display:grid;gap:4px;font-size:13px;color:var(--mute);width:120px}.tot .rows{min-width:260px;flex:0 1 320px}.tot .rows div{display:flex;justify-content:space-between;padding:5px 0;font-variant-numeric:tabular-nums}.tot .big{border-top:2px solid var(--ink);margin-top:4px;font-size:19px;font-weight:700}.tot .own{color:var(--mute);font-size:14px}
+.cp{display:flex;gap:8px}.cp select{flex:1;min-width:0}
+.dh{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.dh p{margin:4px 0}.dh .r{display:grid;gap:6px;justify-items:end;flex:none}.dh strong{font-size:26px;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin:10px 0 6px}.bar i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.hint{background:light-dark(#fff6e0,#3a2f14);border-radius:10px;padding:12px 14px;font-size:15px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}.site{text-decoration:none;color:inherit;display:grid;gap:4px;align-content:start}.site .dh{align-items:center}.pos{color:light-dark(#0f8a5f,#5fe0b0)}.neg{color:var(--pink)}
+.kbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:14px 0}.hb{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 16px}.kb{display:grid;gap:4px;align-content:start;padding:16px 18px;text-decoration:none;color:inherit}.kb[hidden],.kbs[hidden]{display:none}.kb span{font-size:14px;font-weight:600;color:var(--mute)}.kb strong{font-size:22px;font-variant-numeric:tabular-nums}.kb small{color:var(--mute);font-size:13px}.kb.hero{background:var(--hero);border-color:var(--hero)}.kb.hero :is(span,small){color:#b9cadb}.kb.hero strong{color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.li{display:flex;gap:12px;align-items:center;width:100%;padding:10px 0;min-height:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:inherit;text-decoration:none;font:inherit;text-align:left}.li>span:first-child{flex:1;min-width:0}.li b{font-variant-numeric:tabular-nums;white-space:nowrap}button.li,a.li{cursor:pointer}button.li:hover,a.li:hover{background:var(--soft)}
+.wbar{align-items:center}.wbar b{flex:1;text-align:center;min-width:200px}
+.wgw{padding:0;overflow-x:auto}#wGrid{display:grid;grid-template-columns:132px repeat(7,minmax(112px,1fr))}.wh{padding:12px 8px;font-weight:600;font-size:14px;text-align:center;color:var(--mute);border-bottom:1px solid var(--line)}.wh.now{color:var(--blue)}
+.wm{display:grid;align-content:start;gap:2px;text-align:left;padding:12px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;font:inherit;color:inherit;cursor:pointer}.wm small{color:var(--mute)}
+.wc{border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px;display:flex;flex-direction:column;gap:6px;min-height:92px}.wc.now{background:color-mix(in srgb,var(--blue) 6%,transparent)}.wa{margin-top:auto;min-height:32px;padding:0;background:none;border:0;color:var(--mute);font-size:18px;border-radius:8px;cursor:pointer}.wa:hover{background:var(--soft);color:var(--ink)}
+.wi{--c:hsl(calc(205 + var(--h)*52) 45% 45%);display:grid;gap:2px;text-align:left;min-height:0;padding:7px 9px;border:0;border-radius:8px;background:color-mix(in srgb,var(--c) 16%,var(--card));color:var(--ink);font:inherit;font-size:13px;line-height:1.25;cursor:pointer;overflow-wrap:anywhere}.wi small{color:var(--mute);font-size:12px}.wi.done{background:light-dark(#e3f8f0,#123a2d)}
+#bizDlg{border:0;border-radius:16px;padding:22px;width:min(560px,calc(100vw - 24px));box-sizing:border-box;background:var(--solid);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.35);max-height:calc(100dvh - 24px);overflow:auto}#bizDlg::backdrop{background:rgba(10,20,35,.5)}#bizDlg h2{margin:0 0 14px}#bizDlg .row{margin-top:16px}#bizDlg .del{margin-left:auto}#bizDlg .ck{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:15px}#bizDlg .ck input{width:20px;height:20px;min-height:0}.err{color:var(--pink);font-weight:600;margin:10px 0 0;min-height:1.3em}
+#bizMsg{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;margin:0;background:#12304d;color:#fff;border-radius:12px;padding:13px 20px;box-shadow:0 12px 34px rgba(0,0,0,.3);max-width:min(560px,calc(100vw - 32px));font-weight:600}
+@media(max-width:1000px){.kbs{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.kb.hero{grid-column:1/-1}}
+@media(max-width:860px){#bizMsg{bottom:calc(100px + env(safe-area-inset-bottom))}
+ .ln,.noc .ln{grid-template-columns:repeat(6,minmax(0,1fr));padding:14px 0}.ln label{grid-column:span 2}.ln label span{display:block!important}.ln .ld{grid-column:1/-1}.ln .la{grid-column:span 4;text-align:left;align-self:center}.ln .mv{grid-column:span 2;justify-content:flex-end}.noc .ln .la{grid-column:1/span 4}.ln.hd{grid-template-columns:minmax(0,1fr) auto}.ln.hd .mv{grid-column:auto}
+ .bt.bt thead{display:none}.bt.bt tr{display:flex!important;flex-wrap:wrap;gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--line)}.bt.bt td{display:block!important;width:auto!important;padding:0!important;border:0!important;text-align:left!important}.bt.bt td::before{content:none!important}#qEd .bt td:first-child{flex:1 0 100%;font-weight:600}#qEd .bt td:last-child:not(:first-child){margin-left:auto;font-weight:700}#qEd .bt td:nth-child(3)::before{content:"× "!important}#qList .bt td:nth-child(3){flex:1 0 100%;order:2}#qList .bt td:nth-child(4){order:3}#qList .bt td:nth-child(5){order:4;font-weight:700}#qList .bt td:nth-child(6){order:1;margin-left:auto}#qList .bt td:has(.lnk){flex:1 0 100%}.pi{width:96px}
+ #wGrid{display:block}.wh{display:none}.wgw{background:none;border:0;box-shadow:none}.wm{width:100%;padding:16px 4px 8px;border:0}.wm b{font-size:18px}.wc{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:8px;min-height:0;padding:10px 12px;position:relative}.wc::before{content:attr(data-day);font-weight:600;font-size:14px;color:var(--mute)}.wa{position:absolute;right:6px;top:4px;margin:0;min-width:44px;min-height:36px}.wbar b{order:-1;flex:1 0 100%}}
+</style>
 <section id="v-tax" data-title="tTax" hidden>
  <div class="ttools"><select id="taxYear" data-ia="year"></select></div>
  <div class="psum">
@@ -722,8 +773,32 @@ button.chip{border:0;min-height:30px;cursor:pointer;font:inherit;font-size:13px;
  </form>
 </section>
 
+<section id="v-quotes" data-title="bQuotes" hidden>
+ <div id="qLists">
+  <div class="stabs" id="qTabs"><button type="button" data-qt="q" data-i="bTabQ"></button><button type="button" data-qt="i" data-i="bTabI"></button><button type="button" data-qt="p" data-i="bTabP"></button></div>
+  <div class="tools"><input type="search" id="qQ" data-ip="bSearch" data-ia="bSearch"><select id="qFilt" data-ia="bStatus"></select><button type="button" class="pri" id="qNew"></button></div>
+  <div id="qList"></div>
+ </div>
+ <div id="qEd" hidden></div>
+</section>
+<section id="v-sites" data-title="bSites" hidden>
+ <div class="row" style="margin-bottom:16px"><button type="button" class="pri" id="sNew" data-i="bNewS"></button></div>
+ <div id="sBox"></div>
+</section>
+<section id="v-plan" data-title="bPlan" hidden>
+ <div class="tools wbar"><button type="button" class="sec" id="wPrev" data-ia="wPrev">‹</button><button type="button" class="sec" id="wNow" data-i="wToday"></button><button type="button" class="sec" id="wNext" data-ia="wNext">›</button><b id="wLab"></b><button type="button" class="pri" id="wNew" data-i="wNewT"></button></div>
+ <div class="card wgw"><div id="wGrid"></div></div>
+</section>
+<section id="v-clients" data-title="bClients" hidden>
+ <div class="tools"><input type="search" id="cQ" data-ip="bSearch" data-ia="bSearch"><button type="button" class="pri" id="cNew" data-i="bNewC"></button></div>
+ <div id="cList"></div>
+</section>
 <section id="v-more" data-title="more" hidden>
  <div class="moregrid">
+  <a class="card lift" href="#quotes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span data-i="bQuotes"></span></a>
+  <a class="card lift" href="#sites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18v-2a8 8 0 0 1 16 0v2M2 18h20v2H2zM10 8V5h4v3"/></svg><span data-i="bSites"></span></a>
+  <a class="card lift" href="#plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3M13 14h3"/></svg><span data-i="bPlan"></span></a>
+  <a class="card lift" href="#clients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.5 2.500-6 6-6s6 2.500 6 6M16 4.500a3.500 3.500 0 0 1 0 6.500M17 14.500c2.500.500 4 2.700 4 5.500"/></svg><span data-i="bClients"></span></a>
   <a class="card lift" href="#plati"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg><span data-i="payments"></span><b class="nb" id="nbP2" hidden></b></a>
   <a class="card lift" href="#tax"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M3 21h18"/></svg><span data-i="taxTab"></span><b class="nb" id="nbT2" hidden></b></a>
   <a class="card lift" href="#soc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg><span data-i="socTab"></span><b class="nb" id="nbS2" hidden></b></a>
@@ -752,6 +827,22 @@ button.chip{border:0;min-height:30px;cursor:pointer;font:inherit;font-size:13px;
     <p class="note" data-i="avRules"></p>
    </div>
   </div>
+ </div>
+ <div class="card">
+  <h2 data-i="docT"></h2>
+  <p class="note" data-i="docN"></p>
+  <div class="sets">
+   <label><span data-i="cAddr"></span><input id="fAddr" autocomplete="street-address"></label>
+   <label><span data-i="cZip"></span><input id="fZip" inputmode="numeric" autocomplete="postal-code"></label>
+   <label><span data-i="cCity"></span><input id="fCity" autocomplete="address-level2"></label>
+   <label><span data-i="cTel"></span><input id="fTel" type="tel" autocomplete="tel"></label>
+   <label><span data-i="cMail"></span><input id="fMail" type="email" autocomplete="email"></label>
+   <label><span data-i="fIban"></span><input id="fIban" placeholder="BE00 0000 0000 0000" autocomplete="off" spellcheck="false"></label>
+   <label><span data-i="payDays"></span><input id="payDays" type="number" min="0" inputmode="numeric"></label>
+   <label><span data-i="quoteDays"></span><input id="quoteDays" type="number" min="0" inputmode="numeric"></label>
+   <label><span data-i="lastInv"></span><input id="lastInv" placeholder="2026-000" autocomplete="off"></label>
+  </div>
+  <label class="dfoot"><span data-i="docFoot"></span><textarea id="docFoot" rows="3"></textarea></label>
  </div>
  <div class="card">
   <h2 data-i="pctT"></h2>
@@ -891,17 +982,23 @@ button.chip{border:0;min-height:30px;cursor:pointer;font:inherit;font-size:13px;
  </div>
 </section>
 </main>
+<p id="bizMsg" role="status" hidden></p><dialog id="bizDlg"></dialog><datalist id="bizPrices"></datalist>
 </div>
 </div>
 
 <script src="version.js"></script>
 <script src="i18n.js"></script>
+<script src="bizi18n.js"></script>
 <script src="vendor/pdf.min.js"></script>
 <script src="vendor/tesseract/tesseract.min.js"></script>
 <script src="parse.js"></script>
 <script src="ubl.js"></script>
 <script src="sync.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="bizcalc.js"></script>
+<script src="bizpdf.js"></script>
 <script src="app.js"></script>
+<script src="biz.js"></script>
 <script src="update.js"></script>
 </body>
 </html>
