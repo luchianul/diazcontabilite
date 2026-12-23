@@ -68,7 +68,6 @@ body{background:radial-gradient(ellipse 1500px 520px at 75% 108%,transparent 57%
 :root[data-palette^=neon] .card,:root[data-palette^=night] .card{border:1px solid color-mix(in srgb,var(--glow) 26%,transparent);box-shadow:0 14px 34px -12px rgba(0,0,0,.65),0 0 26px -14px var(--glow)}
 @media(min-width:861px){:root[data-palette^=neon] aside.side>.in.card,:root[data-palette^=night] aside.side>.in.card{border:0;box-shadow:none}}
 :root[data-palette^=neon] nav.pills a.on,:root[data-palette^=neon] aside .me.on,:root[data-palette^=night] nav.pills a.on,:root[data-palette^=night] aside .me.on{box-shadow:0 0 20px -4px var(--glow)}
-:root[data-palette^=neon] .orb-c,:root[data-palette^=night] .orb-c{background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,.25) 62%,color-mix(in srgb,var(--glow) 14%,transparent) 96%);border:2px solid color-mix(in srgb,var(--glow) 60%,transparent);box-shadow:0 0 60px -4px color-mix(in srgb,var(--glow) 45%,transparent),0 0 160px 10px color-mix(in srgb,var(--glow) 12%,transparent),inset 0 0 90px -10px color-mix(in srgb,var(--glow) 28%,transparent)}
 .pals{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px;margin-top:6px}
 .pal{min-height:0;padding:10px;border-radius:16px;display:grid;gap:8px;text-align:start;font-weight:600;font-size:13px;color:var(--ink);background:var(--bg);box-shadow:var(--shs);border:2px solid transparent}
 .pal i{display:block;height:54px;border-radius:10px;position:relative;overflow:hidden}.pal i b{position:absolute;left:8px;bottom:8px;width:44%;height:10px;border-radius:5px}.pal i em{position:absolute;right:8px;top:8px;width:18px;height:18px;border-radius:50%}
@@ -170,7 +169,7 @@ nav.pills a.onlym{display:none}
 <div class="bgfx" id="bgfx" aria-hidden="true"></div>
 <div class="app">
 <aside class="side"><div class="in card">
- <div class="brand"><i>€</i><span><b>Diaz Comptabilité</b><small id="coSide"></small></span></div>
+ <div class="brand"><i class="lg"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M23 20H50a30 30 0 0 1 0 60H23zM33 30V70H50a20 20 0 0 0 0-40z"/><path fill="#3ec6a0" d="M37.500 56h6v9h-6zM46.500 48h6v17h-6zM55.500 39h6v26h-6z"/></svg></i><span><b>Diaz Comptabilité</b><small id="coSide"></small></span></div>
  <nav class="pills" aria-label="Main">
  <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-i="home">Home</span></a>
  <a href="#scan" data-v="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg><span data-i="scan">Scan</span></a>
@@ -186,15 +185,15 @@ nav.pills a.onlym{display:none}
  <div class="ver" id="verSide"></div>
 </div></aside>
 <div class="drawer" id="drawer" hidden><div class="dpan">
- <div class="dhead"><i>€</i><b>Diaz Comptabilité</b><button type="button" id="drClose" data-ia="close">✕</button></div>
+ <div class="dhead"><i class="lg"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M23 20H50a30 30 0 0 1 0 60H23zM33 30V70H50a20 20 0 0 0 0-40z"/><path fill="#3ec6a0" d="M37.500 56h6v9h-6zM46.500 48h6v17h-6zM55.500 39h6v26h-6z"/></svg></i><b>Diaz Comptabilité</b><button type="button" id="drClose" data-ia="close">✕</button></div>
  <nav class="dnav" id="drNav"></nav><div class="ver" id="verDr"></div>
 </div></div>
 <div class="mainc">
 <header class="topbar">
  <button type="button" class="hamb" id="hamb" data-ia="menu"><i></i></button>
- <div class="brand"><i>€</i><b>Diaz Comptabilité</b></div>
+ <div class="brand"><i class="lg"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M23 20H50a30 30 0 0 1 0 60H23zM33 30V70H50a20 20 0 0 0 0-40z"/><path fill="#3ec6a0" d="M37.500 56h6v9h-6zM46.500 48h6v17h-6zM55.500 39h6v26h-6z"/></svg></i><b>Diaz Comptabilité</b></div>
  <div class="tright">
-  <a href="#settings" class="mehead" data-ia="settings"><img id="meHeadImg" src="img/me-head.webp" alt=""></a>
+  <a href="#settings" class="mehead" data-ia="settings"><img id="meHeadImg" src="img/me.svg" alt=""></a>
   <select id="year" data-ia="year"></select>
   <select id="langTop" data-ia="language"></select>
   <button type="button" id="themeBtn" class="themeb" data-ia="theme">◐</button>
@@ -206,7 +205,8 @@ nav.pills a.onlym{display:none}
  <div class="upd card" id="upd" hidden><span id="updMsg"></span><button class="pri" id="updBtn" type="button"></button></div>
  <div class="top">
   <button type="button" class="backb" id="backB"><span aria-hidden="true">‹</span> <span data-i="back"></span></button>
-  <div><h1 id="title">Home</h1><p id="sub" hidden></p></div>
+  <div><p id="hdate"></p><h1 id="title">Home</h1><p id="sub" hidden></p></div>
+  <a href="#scan" class="btn pri hscan" data-i="tScan"></a>
  </div>
 
 <style>
@@ -221,41 +221,13 @@ nav.pills a.onlym{display:none}
 .kpi .ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;flex:none}
 .spark{width:100%;height:52px;margin-top:10px;display:block;overflow:visible}
 .kpi.big .spark{height:64px}
-.orb-c,.orb-me,.themeb,.orb-clock{display:none}
-/* clock in the empty top-right corner of Home (big PC screens) */
-.ck1{position:relative;width:220px;height:200px;color:var(--ink)}
-.ck1 .m{position:absolute;left:0;top:18px;transform:rotate(-90deg) translateX(-100%);transform-origin:left top;font:500 13px Oswald,sans-serif;letter-spacing:.35em;white-space:nowrap}
-.ck1 .d{position:absolute;left:28px;top:-10px;font:700 128px/1 Oswald,Impact,sans-serif;letter-spacing:-4px}
-.ck1 .w{position:absolute;left:6px;top:86px;font:56px/1 "Great Vibes",cursive;color:var(--blue);transform:rotate(-8deg);white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.25)}
-.ck1 .t{position:absolute;left:44px;top:134px;font:700 30px Oswald,sans-serif;letter-spacing:.02em}
-.ck3{display:flex;align-items:center;gap:16px}
-.ck3 .pg{width:96px;border-radius:18px;overflow:hidden;background:var(--card);text-align:center;box-shadow:var(--sh)}
-.ck3 .pg b{display:block;background:var(--grad);color:#fff;font-size:12px;letter-spacing:.12em;padding:6px 0;font-weight:800}
-.ck3 .pg strong{display:block;font-size:46px;line-height:1.05;font-weight:800;padding-top:4px;color:var(--ink)}
-.ck3 .pg small{display:block;font-size:12px;color:var(--mute);padding-bottom:8px}
-.ck3 .tt{font-size:40px;font-weight:800;letter-spacing:-1px;color:var(--ink)}.ck3 .yy{color:var(--mute)}
+.themeb{display:none}
 .prof{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
 .profPic{width:140px;height:140px;border-radius:50%;flex:none;background:var(--bg);box-shadow:var(--shin);display:grid;place-items:end center;overflow:hidden}
 .profPic img{width:100%;height:auto;display:block}.profPic.photo img{width:100%;height:100%;object-fit:cover}
 .profF{flex:1 1 280px;display:grid;gap:12px}.profF label{display:grid;gap:6px}
-.orb-me.photo{border-radius:50%;object-fit:cover;object-position:center 20%;aspect-ratio:1;left:21%!important;top:2%!important;width:51%!important}
-.brand b{line-height:1.15}
+.brand b{display:block;line-height:1.15}
 .brand small{display:block;font-size:12px;font-weight:600;color:var(--mute);letter-spacing:0;margin-top:1px;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* big PC screens only: the six cards around your picture */
-@media(min-width:1280px){
- .kpis{display:block;position:relative;max-width:960px;aspect-ratio:960/700;margin:0 auto 22px}
- .kpis .kpi{position:absolute;width:24.5%;padding:12px 14px 8px;border-radius:18px;z-index:1}
- .kpis .kh span{font-size:12px}.kpis .kpi .ico{width:26px;height:26px;border-radius:8px}.kpis .kpi .ico svg{width:14px;height:14px}
- .kpis .kpi strong,.kpis .kpi.big strong{font-size:24px;margin:2px 0}
- .kpis .kf{min-height:0}.kpis .kf small{font-size:11.5px}.kpis .badge{font-size:11px;padding:1px 7px}
- .kpis .spark,.kpis .kpi.big .spark{height:30px;margin-top:4px}
- .kpis .o1{left:7%;top:0}.kpis .o2{left:0;top:28%}.kpis .o3{left:71%;top:28%}.kpis .o4{left:7%;top:56%}.kpis .o5{left:63%;top:56%}.kpis .o6{left:31.5%;top:79%}
- .orb-c{display:block;position:absolute;left:21%;top:2%;width:51%;aspect-ratio:1;border-radius:50%;background:var(--bg);box-shadow:inset 14px 14px 30px var(--nd),inset -14px -14px 30px var(--nl)}
- .orb-clock{display:block;position:absolute;left:73%;top:4%;width:27%;z-index:1}
- .orb-clock:empty{display:none}
- #sub{display:none}#title.home{display:none}
- .orb-me{display:block;position:absolute;left:28.5%;top:23%;width:37%;height:46.3%;object-fit:contain;object-position:50% 100%;user-select:none}
-}
 .badge{display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:var(--soft);color:var(--mute)}
 .badge.up{background:light-dark(#e3f8f0,#123a2d);color:light-dark(#0f8a5f,#5fe0b0)}
 .badge.down{background:light-dark(#ffe8ee,#3a1426);color:light-dark(#c93c66,#ff8fb0)}
@@ -301,8 +273,6 @@ nav.pills a.onlym{display:none}
 </style>
 <section id="v-home" data-title="tHome">
  <div class="kpis">
-  <div class="orb-c" aria-hidden="true"></div>
-  <div class="orb-clock" id="clock" aria-hidden="true"></div><img class="orb-me" src="img/me-big.webp" alt="" draggable="false">
   <div class="card kpi lift big inc o1"><div class="kh"><span data-i="kInc"></span><i class="ico g1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-6 4 3 7-9"/></svg></i></div><strong id="kInc">€0</strong><div class="kf"><b class="badge" id="b_inc" hidden></b><small id="kIncN"></small></div><svg class="spark" id="s_inc" aria-hidden="true"></svg></div>
   <div class="card kpi lift big ded o2"><div class="kh"><span data-i="kDed"></span><i class="ico g2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></i></div><strong id="kDed">€0</strong><div class="kf"><b class="badge" id="b_ded" hidden></b><small data-i="kDedS"></small></div><svg class="spark" id="s_ded" aria-hidden="true"></svg></div>
   <div class="card kpi lift big o4"><div class="kh"><span data-i="kProf"></span><i class="ico g3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M17 7.5C17 5.6 14.8 4.5 12 4.5S7 5.6 7 7.7c0 4.6 10 2.4 10 7.3 0 2.2-2.2 3.5-5 3.5s-5-1.2-5-3.2"/></svg></i></div><strong id="kProf">€0</strong><div class="kf"><b class="badge" id="b_prof" hidden></b><small data-i="kProfS"></small></div><svg class="spark" id="s_prof" aria-hidden="true"></svg></div>
@@ -318,13 +288,13 @@ nav.pills a.onlym{display:none}
   <a class="card lift" href="#income" id="oweIn"><span data-i="owedToYou"></span><strong id="oweInA"></strong><small id="oweInN"></small></a>
   <a class="card lift" href="#expenses" id="oweOut"><span data-i="youOwe"></span><strong id="oweOutA"></strong><small id="oweOutN"></small></a>
  </div>
- <div class="card"><h2 data-i="glance"></h2><div class="rings" id="rings"></div></div>
  <div class="dash">
   <div class="card chartbox"><h2 data-i="month"></h2><svg id="chart" role="img" data-ia="month"></svg><div class="ctip" id="ctip" hidden></div>
-   <div class="legend"><span><i style="background:var(--blue)"></i><span data-i="lInc"></span></span><span><i style="background:var(--violet)"></i><span data-i="lDed"></span></span><span><i style="background:#c7d2fe"></i><span data-i="lPaid"></span></span></div></div>
-  <div class="card"><h2 data-i="cats"></h2><svg id="pie" role="img" data-ia="cats"></svg><div class="plist" id="plist"></div></div>
+   <div class="legend"><span><i style="background:var(--blue)"></i><span data-i="lInc"></span></span><span><i style="background:#1fa38a"></i><span data-i="lDed"></span></span><span><i style="background:#94a3b8"></i><span data-i="lPaid"></span></span></div></div>
+  <div class="card"><h2 data-i="cats"></h2><div class="plist" id="plist"></div></div>
  </div>
- <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0" data-i="latest"></h2><a href="#expenses" class="small" data-i="allExp"></a></div><div id="recent"></div></div>
+ <div class="card"><h2 data-i="glance"></h2><div class="rings" id="rings"></div></div>
+ <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0" data-i="latest"></h2><a href="#expenses" class="small" data-i="allExp"></a></div><div id="recent"></div></div>
 </section>
 
 <style>
@@ -469,7 +439,6 @@ td.a{white-space:nowrap;text-align:end}
  #oweIn,#oweOut,.owe small{display:none!important}
  #owe.owe{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
  #owe.owe a{padding:14px 16px}#owe.owe strong{font-size:22px}
- #v-home .kpi.o6{grid-column:1/-1}
  main>.top{justify-content:flex-start}
 }
 .mlist{display:none}
@@ -640,6 +609,52 @@ button.chip{border:0;min-height:30px;cursor:pointer;font:inherit;font-size:13px;
 .moregrid svg{width:28px;height:28px;color:var(--blue)}
 .moregrid .nb{position:absolute;top:12px;right:12px}
 </style>
+<style>
+/* ---- Diaz Comptabilité: calm office look (flat cards, dark side bar, numbers first) ---- */
+:root{--blue:#1d5c96;--violet:#4a8cc4;--grad:linear-gradient(135deg,#1d5c96,#1d5c96);--bg:light-dark(#f3f5f8,#12171e);--card:light-dark(#fff,#1b222b);--solid:light-dark(#fff,#1b222b);--soft:light-dark(#eef2f6,#252e39);
+ --r:14px;--line:light-dark(#dfe5ec,#2c3642);--hero:#12304d;--side:#12304d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]):not([data-palette]){--blue:#6aaee6}}:root[data-theme=dark]:not([data-palette]){--blue:#6aaee6}
+:root:not([data-palette^=neon]):not([data-palette^=night]){--sh:0 1px 2px rgba(16,35,60,.06);--shs:none;--shin:none}
+.btn.pri,.pri{color:#fff;box-shadow:none}:root:not([data-palette]) .pri{background:#1d5c96}
+.card,.kpis .kpi{border-radius:14px}.brand i{box-shadow:none;border-radius:9px}
+#hdate{margin:0 0 4px;font-size:14px;font-weight:600;color:var(--mute)}body:not([data-view=home]) #hdate,body:not([data-view=home]) .hscan{display:none}
+.top h1.home{font-size:clamp(26px,3vw,32px)}.hscan{text-decoration:none;align-self:center}
+@media(min-width:861px){
+ aside.side{padding:0}aside.side>.in.card{padding:22px 14px 16px;border-radius:0}
+ nav.pills{gap:4px}
+ nav.pills a,aside .me{min-height:44px;border-radius:10px;padding:0 12px;background:transparent;box-shadow:none}
+ nav.pills a>svg,aside .me .meic{order:0;width:20px;height:20px;padding:0;border-radius:0;box-shadow:none;color:inherit}
+ nav.pills a.on,aside .me.on{box-shadow:none}nav.pills a.on>svg,aside .me.on .meic{box-shadow:none}
+ aside .me{justify-content:flex-start;gap:12px}aside .me .meic{order:0}aside .me span{order:1}
+ .tright select{border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 14px}
+ :root:not([data-palette]) aside.side>.in.card{background:var(--side);border:0;color:#fff}
+ :root:not([data-palette]) aside .brand i{background:#fff;color:var(--side)}
+ :root:not([data-palette]) :is(nav.pills a,aside .me){color:#b9cadb}
+ :root:not([data-palette]) :is(nav.pills a:hover,aside .me:hover){background:rgba(255,255,255,.07);color:#fff}
+ :root:not([data-palette]) :is(nav.pills a.on,aside .me.on){background:rgba(255,255,255,.14);color:#fff}
+ :root:not([data-palette]) :is(aside .ver,.brand small){color:#93a9bf}
+}
+.lg svg{width:100%;height:100%;display:block}.brand i.lg,.dhead i.lg,:root:not([data-palette]) aside .brand i.lg{background:#12304d;color:#fff}.brand i.lg{width:38px;height:38px}
+@media(min-width:861px){:root:not([data-palette]) aside .brand i.lg{background:rgba(255,255,255,.12)}}
+/* the numbers: profit first and largest, the rest beside it */
+.kpis{grid-template-columns:repeat(10,minmax(0,1fr));gap:14px}
+.kpi{padding:16px 18px 14px;grid-column:span 2}.kpi.o1,.kpi.o2{grid-column:span 3}
+.kpi .ico{display:none}.kpi strong,.kpi.big strong{font-size:26px;font-weight:700;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.inc strong,.ded strong{background:none;color:var(--ink)}
+.kpi .spark,.kpi.big .spark{height:34px;margin-top:auto}.kpi .spark{display:none}
+.kpi.o4{order:-1;grid-column:span 4;grid-row:span 2;background:var(--hero);border-color:var(--hero);padding:24px 26px}
+.kpi.o4 :is(.kh span,.kf small){color:#b9cadb}.kpi.o4 .kh span{font-size:15px}.kpi.o4 strong{color:#fff;font-size:clamp(38px,4.4vw,54px);margin:10px 0 6px}
+.kpi.o4 .spark{display:block;height:96px}.kpi.o4 .badge{background:rgba(255,255,255,.14);color:#fff}
+:root[data-palette] .kpi.o4{--hero:color-mix(in srgb,var(--blue) 45%,#0d1520)}
+@media(max-width:1120px){.kpis{grid-template-columns:repeat(6,minmax(0,1fr))}.kpi.o4{grid-column:1/-1;grid-row:auto}}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kpi,.kpi.o2{grid-column:span 1}.kpi.o1,.kpi.o4{grid-column:1/-1}.kpi.o4 .spark{height:64px}.hscan{display:none}}
+.owe strong{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.plist{gap:16px}.plist .pb{display:grid;grid-template-columns:1fr auto;gap:6px 12px}.plist .pb span:nth-child(2){flex:none;font-variant-numeric:tabular-nums}
+.plist .pb u{grid-column:1/-1;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.plist .pb u i{display:block;height:100%;border-radius:4px;background:var(--blue)}
+.ring svg{width:76px;height:76px}#v-home a.small{color:var(--blue)}
+/* the "still to pay" row always fills its lines: 4 in a row, or 3 + 3 when unpaid invoices are shown too */
+@media(min-width:861px){.owe{display:flex;flex-wrap:wrap}.owe[hidden]{display:none}.owe a{flex:1 1 22%;box-sizing:border-box}.owe:has(:is(#oweIn,#oweOut):not([hidden])) a{flex-basis:30%}.owe a[hidden]{display:none}}
+</style>
 <section id="v-tax" data-title="tTax" hidden>
  <div class="ttools"><select id="taxYear" data-ia="year"></select></div>
  <div class="psum">
@@ -725,12 +740,11 @@ button.chip{border:0;min-height:30px;cursor:pointer;font:inherit;font-size:13px;
   <h2 data-i="palT"></h2>
   <p class="note" data-i="palNote"></p>
   <div class="pals" id="pals"></div>
-  <label class="clockset"><span data-i="clockL"></span><select id="clockSel"><option value="desk" data-i="clockDesk"></option><option value="cal" data-i="clockCal"></option><option value="none" data-i="clockNone"></option></select></label>
  </div>
  <div class="card" id="profCard">
   <h2 data-i="profT"></h2>
   <div class="prof">
-   <div class="profPic" id="profPic"><img id="profImg" src="img/me-big.webp" alt=""></div>
+   <div class="profPic" id="profPic"><img id="profImg" src="img/me.svg" alt=""></div>
    <div class="profF">
     <label><span data-i="company"></span><input id="company" autocomplete="organization" data-ip="companyP"></label>
     <div class="row"><label class="btn sec" for="avFile"><span data-i="avPick"></span></label><input type="file" id="avFile" accept="image/png,image/webp,image/jpeg" hidden><button type="button" class="sec" id="avReset" data-i="avReset"></button></div>

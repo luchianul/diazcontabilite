@@ -20,7 +20,7 @@ def shots(pg, lang, T):
     pg.goto("http://localhost:8765/index.html#home")
     pg.evaluate("l=>{localStorage.clear();localStorage.setItem('diazcomptabilite.lang',l);localStorage.setItem('diazcomptabilite.theme','light')}", lang); pg.reload(); pg.wait_for_timeout(1200)
     pg.evaluate(BADGE, [["#meSide", "1", None, -14]]); pg.wait_for_timeout(100)
-    pg.screenshot(path=str(TMP/"a.png"), clip={"x":0,"y":0,"width":290,"height":915}); jpg(TMP/"a.png", TMP/f"s1-{lang}.jpg")
+    pg.screenshot(path=str(TMP/"a.png"), clip={"x":0,"y":0,"width":250,"height":915}); jpg(TMP/"a.png", TMP/f"s1-{lang}.jpg")
     pg.goto("http://localhost:8765/index.html#settings"); pg.wait_for_timeout(800)
     pg.evaluate("""(T)=>{settingsTab('inv');mailDesk.hidden=false;mailPhone.hidden=true;mUser.value='firma.ta@gmail.com';mPass.value='abcdabcdabcdabcd';
       mFrom.value='efact.be, vivaqua.be, totalenergies.be';mSince.value='2026-01-01';mAuto.checked=true;mStatus.textContent=T.status;mReport.hidden=false}""", T)

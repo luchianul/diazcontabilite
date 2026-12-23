@@ -121,9 +121,9 @@ async function trimOld(){if(!st.set.avatar||!st.set.avatarCut||st.set.avatarTrim
  st.set.avatar=trimCut(c);st.set.avatarTrim=1;st.setU=Date.now();save();applyProfile()}catch(e){}}
 function applyProfile(){
  const a=st.set.avatar||"",photo=!!a&&!st.set.avatarCut;
- for(const im of document.querySelectorAll(".orb-me,#profImg"))im.src=a||"img/me-big.webp";
- $("meHeadImg").src=a||"img/me-head.webp";$("meHeadImg").style.objectFit=a?"cover":"";
- document.querySelector(".orb-me").classList.toggle("photo",photo);$("profPic").classList.toggle("photo",photo);
+ for(const im of document.querySelectorAll("#profImg"))im.src=a||"img/me.svg";
+ $("meHeadImg").src=a||"img/me.svg";$("meHeadImg").style.objectFit=a?"cover":"";
+ $("profPic").classList.toggle("photo",photo);
  $("avReset").hidden=!a;$("coSide").textContent=st.set.company||"";trimOld();
 }
 $("company").addEventListener("input",()=>{$("coSide").textContent=$("company").value.trim()});
@@ -162,28 +162,13 @@ $("avReset").addEventListener("click",()=>{delete st.set.avatar;delete st.set.av
  });
  $("bgfx").innerHTML=`<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><defs>${defs}<filter id="bl" filterUnits="userSpaceOnUse" x="-300" y="-300" width="2200" height="1600"><feGaussianBlur stdDeviation="26"/></filter><filter id="bs" filterUnits="userSpaceOnUse" x="-300" y="-300" width="2200" height="1600"><feGaussianBlur stdDeviation="7"/></filter></defs>${g}</svg>`;
 })();
-/* clock on Home (big screens): "desk" = like a desktop widget, "cal" = calendar page; this device only */
-function clockTick(){const el=$("clock");if(!el)return;let k="desk";try{k=localStorage.getItem("diazcomptabilite.clock")||"desk"}catch(e){}
- if(k==="none"||view!=="home"){el.innerHTML="";return}
- const d=new Date(),L=I18N.locale,mo=d.toLocaleDateString(L,{month:"long"}),wd=d.toLocaleDateString(L,{weekday:"long"}),cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
- const tm=d.toLocaleTimeString(L,{hour:"2-digit",minute:"2-digit"});
- el.innerHTML=k==="cal"
-  ?`<div class="ck3"><div class="pg"><b>${esc(d.toLocaleDateString(L,{month:"short"}).replace(".","").toUpperCase())}</b><strong>${d.getDate()}</strong><small>${esc(wd)}</small></div><div><div class="tt">${esc(tm)}</div><div class="yy">${d.getFullYear()}</div></div></div>`
-  :`<div class="ck1"><span class="m">${esc(mo.toUpperCase())}</span><span class="d">${d.getDate()}</span><span class="w">${esc(cap(wd))}</span><span class="t">${esc(tm)}</span></div>`}
-setInterval(clockTick,10000);
-try{$("clockSel").value=localStorage.getItem("diazcomptabilite.clock")||"desk"}catch(e){}
-$("clockSel").addEventListener("change",e=>{try{localStorage.setItem("diazcomptabilite.clock",e.target.value)}catch(x){}clockTick()});
 /* colour theme: this device only */
-const PALS=[["blue", "#4f7cff", "#9b7bff", "#e6eaf2"], ["violet", "#8b5cf6", "#c084fc", "#efeafb"], ["green", "#16a34a", "#4ade80", "#e8f3ec"], ["orange", "#f97316", "#fb923c", "#fbefe6"], ["pink", "#e11d74", "#f472b6", "#fbe8f0"], ["teal", "#0d9488", "#2dd4bf", "#e2f3f1"], ["gold", "#c2780a", "#f59e0b", "#f8efe1"], ["steel", "#2f6aa8", "#7aa2c9", "#e8edf3"], ["champagne", "#b8860b", "#e0b354", "#f4ebdd"], ["neon-cyan", "#22d3ee", "#0ea5e9", "#0e1828"], ["neon-purple", "#a855f7", "#7c3aed", "#150e29"], ["neon-orange", "#f59e0b", "#f97316", "#111113"], ["night-gold", "#f5b301", "#ffd25a", "#100f0d"], ["night-green", "#22c55e", "#4ade80", "#0b1710"], ["night-orange", "#ff6a00", "#ff9a3d", "#18191c"]];
+const PALS=[["blue", "#1d5c96", "#4a8cc4", "#f3f5f8"], ["violet", "#8b5cf6", "#c084fc", "#efeafb"], ["green", "#16a34a", "#4ade80", "#e8f3ec"], ["orange", "#f97316", "#fb923c", "#fbefe6"], ["pink", "#e11d74", "#f472b6", "#fbe8f0"], ["teal", "#0d9488", "#2dd4bf", "#e2f3f1"], ["gold", "#c2780a", "#f59e0b", "#f8efe1"], ["steel", "#2f6aa8", "#7aa2c9", "#e8edf3"], ["champagne", "#b8860b", "#e0b354", "#f4ebdd"], ["neon-cyan", "#22d3ee", "#0ea5e9", "#0e1828"], ["neon-purple", "#a855f7", "#7c3aed", "#150e29"], ["neon-orange", "#f59e0b", "#f97316", "#111113"], ["night-gold", "#f5b301", "#ffd25a", "#100f0d"], ["night-green", "#22c55e", "#4ade80", "#0b1710"], ["night-orange", "#ff6a00", "#ff9a3d", "#18191c"]];
 function palView(){const cur=document.documentElement.dataset.palette||"blue";
  $("pals").innerHTML=PALS.map(([k,a,b,bg])=>`<button type="button" class="pal${k===cur?" on":""}" data-pal="${k}"><i style="background:linear-gradient(135deg,${bg},${bg} 60%,${a}33)"><b style="background:linear-gradient(90deg,${a},${b})"></b><em style="background:${b}"></em></i>${esc(t("pal_"+k))}</button>`).join("")}
 $("pals").addEventListener("click",e=>{const b=e.target.closest("[data-pal]");if(!b)return;const k=b.dataset.pal;
  try{if(k==="blue")localStorage.removeItem("diazcomptabilite.palette");else localStorage.setItem("diazcomptabilite.palette",k)}catch(x){}
  if(k==="blue")delete document.documentElement.dataset.palette;else document.documentElement.dataset.palette=k;palView()});
-/* Home on big screens: the six cards around the picture may be taller than planned; keep the row below clear of them */
-function fitOrbit(){const k=document.querySelector(".kpis");if(!k)return;k.style.minHeight="";
- if(getComputedStyle(k).display!=="block")return;let m=0;for(const c of k.querySelectorAll(".kpi"))m=Math.max(m,c.offsetTop+c.offsetHeight);k.style.minHeight=(m+40)+"px"}
-addEventListener("resize",()=>{if(view==="home")fitOrbit()});
 function setLang(l){I18N.set(l);$("lang").value=l;$("langTop").value=l;fillStatic();route()}
 function fillStatic(){
  I18N.apply();
@@ -222,7 +207,7 @@ function route(){
  $("title").classList.toggle("home",view==="home");document.body.dataset.view=view;
  for(const a of document.querySelectorAll("#drNav a"))a.classList.toggle("on",a.dataset.v===view);
  navDepth=prevView&&prevView!==view?navDepth+1:navDepth;prevView=view;
- if(view==="home"){const h=new Date().getHours();$("title").textContent=t(h<12?"gm":h<18?"ga":"ge")+" 👋";$("sub").textContent=st.set.company?t("greetSubCo",{c:st.set.company,y:st.set.year==="all"?t("allYears").toLowerCase():st.set.year}):t("greetSub",{y:st.set.year==="all"?t("allYears").toLowerCase():st.set.year});$("sub").hidden=false}
+ if(view==="home"){const h=new Date().getHours();$("title").textContent=t(h<12?"gm":h<18?"ga":"ge");const dl=new Date().toLocaleDateString(I18N.locale,{weekday:"long",day:"numeric",month:"long",year:"numeric"});$("hdate").textContent=dl.charAt(0).toUpperCase()+dl.slice(1);$("sub").textContent=st.set.company?t("greetSubCo",{c:st.set.company,y:st.set.year==="all"?t("allYears").toLowerCase():st.set.year}):t("greetSub",{y:st.set.year==="all"?t("allYears").toLowerCase():st.set.year});$("sub").hidden=false}
  else{$("title").textContent=t($("v-"+view).dataset.title);$("sub").hidden=true}
  $("year").hidden=["scan","settings","plati","tax","soc","priv","more"].includes(view);
  render();window.scrollTo(0,0);
@@ -279,7 +264,7 @@ function oweCards(){
 $("oweIn").addEventListener("click",()=>{$("iStatus").value="unpaid"});
 $("oweOut").addEventListener("click",()=>{$("eStatus").value="unpaid"});
 function home(){
- oweCards();clockTick();requestAnimationFrame(fitOrbit);
+ oweCards();
  const E=st.items.filter(x=>inYear(x.date)),I=st.income.filter(x=>inYear(x.date));
  let paid=0,ded=0,vb=0,vpaid=0;for(const x of E){const r=calc(x);paid+=+x.total||0;ded+=r.dedAmt;vb+=r.vatBack;vpaid+=Math.min(+x.vat||0,+x.total||0)}
  const inc=I.reduce((a,x)=>a+net(x),0),col=I.reduce((a,x)=>a+(+x.vat||0),0);
@@ -314,9 +299,9 @@ function home(){
  const cat={};for(const x of E){const r=calc(x);cat[x.cat]=cat[x.cat]||{p:0,d:0};cat[x.cat].p+=+x.total||0;cat[x.cat].d+=r.dedAmt}
  let rows=Object.entries(cat).filter(r=>r[1].p>0).sort((a,b)=>b[1].p-a[1].p);
  if(rows.length>6){const rest=rows.slice(5).reduce((a,[,v])=>({p:a.p+v.p,d:a.d+v.d}),{p:0,d:0});rows=[...rows.slice(0,5),["_other",rest]]}
- pieData=rows.map(([k,v],i)=>({label:k==="_other"?t("other"):catS(k),v:v.p,d:v.d,pal:PAL[i%PAL.length]}));drawPie();
+ pieData=rows.map(([k,v],i)=>({label:k==="_other"?t("other"):catS(k),v:v.p,d:v.d,pal:PAL[i%PAL.length]}));
  const tot=pieData.reduce((a,x)=>a+x.v,0);
- $("plist").innerHTML=pieData.map(x=>`<div><i style="background:${x.pal[1]}"></i><span>${esc(x.label)}</span><span>${eur0(x.v)} <em>· ${Math.round(x.v/tot*100)}%</em></span></div>`).join("");
+ $("plist").innerHTML=pieData.length?pieData.map(x=>`<div class="pb"><span>${esc(x.label)}</span><span>${eur0(x.v)} <em>· ${Math.round(x.v/tot*100)}%</em></span><u><i style="width:${(x.v/pieData.reduce((m,y)=>Math.max(m,y.v),0)*100).toFixed(1)}%"></i></u></div>`).join(""):`<p class="empty">${esc(t("noCats"))}</p>`;
  const R=[...E.map(x=>({...x,k:"tyExp",name:x.vendor,amt:-(+x.total||0)})),...I.map(x=>({...x,k:"tyInc",name:x.client,amt:+x.total||0}))].sort((a,b)=>String(b.date).localeCompare(a.date)||b.id-a.id).slice(0,6);
  $("recent").innerHTML=R.length?`<table class="stack"><thead><tr><th>${esc(t("hDate"))}</th><th>${esc(t("vendor"))}</th><th></th><th class="n">${esc(t("hTotal"))}</th></tr></thead><tbody>${R.map(x=>`<tr><td>${esc(fmtD(x.date))}</td><td>${esc(x.name)}</td><td><span class="chip${x.amt>0?" inc":""}">${esc(t(x.k))}</span></td><td class="n" style="font-weight:600;color:${x.amt<0?"var(--ink)":"var(--green)"}">${x.amt<0?"−":"+"}${eur(Math.abs(x.amt))}</td></tr>`).join("")}</tbody></table>`:`<p class="empty">${esc(t("nothing"))}</p>`;
 }
@@ -324,14 +309,14 @@ function rings(list){
  const C=2*Math.PI*40;
  $("rings").innerHTML=list.map(([p,label],i)=>{
   const txt=p==null?"—":Math.round(p*100)+"%",f=p==null?0:Math.max(0,Math.min(1,p));
-  return`<div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="rg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${["#4f7cff","#22c38e","#38bdf8"][i]}"/><stop offset="1" stop-color="${["#9b7bff","#4fd1c5","#9b7bff"][i]}"/></linearGradient></defs>
+  return`<div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true">
   <circle cx="50" cy="50" r="40" fill="none" stroke="var(--soft)" stroke-width="11"/>
-  <circle class="p" cx="50" cy="50" r="40" fill="none" stroke="url(#rg${i})" stroke-width="11" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-o="${C*(1-f)}"/>
+  <circle class="p" cx="50" cy="50" r="40" fill="none" stroke="var(--blue)" stroke-width="11" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-o="${C*(1-f)}"/>
   <text x="50" y="57" text-anchor="middle" font-size="21" font-weight="800" fill="var(--ink)">${esc(txt)}</text></svg><b>${esc(label)}</b></div>`}).join("");
  requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const c of document.querySelectorAll("#rings circle.p"))c.setAttribute("stroke-dashoffset",c.dataset.o)}));
 }
 let chartData=null,pieData=[],sparkData=null;
-const SPK={inc:["bars","#4fd1c5","#22c38e"],ded:["area","#c4b1ff","#9b7bff"],prof:["bars","#ffb199","#ff5c8a"],exp:["area","#8be3f7","#4f7cff"],vat:["bars","#d8c8ff","#9b7bff"],save:["area","#ffd68a","#ff8a5c"]};
+const SPK={inc:["bars","#4fd1c5","#22c38e"],ded:["area","#c4b1ff","#9b7bff"],prof:["bars","#9cc6e8","#6fa9d6"],exp:["area","#8be3f7","#4f7cff"],vat:["bars","#d8c8ff","#9b7bff"],save:["area","#ffd68a","#ff8a5c"]};
 function drawSparks(){
  if(!sparkData)return;
  for(const k in SPK){
@@ -340,7 +325,7 @@ function drawSparks(){
   let g=`<defs><linearGradient id="sg_${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><linearGradient id="sa_${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c2}" stop-opacity=".35"/><stop offset="1" stop-color="${c2}" stop-opacity="0"/></linearGradient></defs>`;
   if(type==="bars"){
    const gw=W/n,bw=Math.max(3,gw*0.58);
-   v.forEach((x,i)=>{const h=Math.max(3,x/mx*(H-2));g+=`<rect x="${(i*gw+(gw-bw)/2).toFixed(1)}" y="${(H-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(4,bw/2)}" fill="${x?`url(#sg_${k})`:"var(--soft)"}"/>`});
+   v.forEach((x,i)=>{const h=Math.max(3,x/mx*(H-2));g+=`<rect x="${(i*gw+(gw-bw)/2).toFixed(1)}" y="${(H-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(4,bw/2)}" fill="${x?`url(#sg_${k})`:"rgba(255,255,255,.16)"}"/>`});
   }else{
    const pts=v.map((x,i)=>[n>1?i/(n-1)*W:W/2,H-4-(x/mx)*(H-10)]),d=smooth(pts);
    g+=`<path d="${d} L${W},${H} L0,${H} Z" fill="url(#sa_${k})"/><path d="${d}" fill="none" stroke="url(#sg_${k})" stroke-width="2.5" stroke-linecap="round"/>`;
@@ -364,7 +349,7 @@ function drawChart(){
  const {labels,S}=chartData,mx=Math.max(1,...S.flat());
  const step=10**Math.floor(Math.log10(mx)),nice=[0.25,0.5,1,2,2.5,5,10].map(m=>m*step).find(v=>v*4>=mx)||mx,top=nice*4;
  const n=labels.length,x=i=>pl+(n>1?i/(n-1):0.5)*(W-pl-pr),y=v=>pt+(H-pt-pb)*(1-v/top);
- const COL=[["#4f7cff","#7aa2ff"],["#9b7bff","#c4b1ff"],["#94a3b8","#cbd5e1"]];
+ const COL=[["var(--blue)"],["#1fa38a"],["#94a3b8"]];
  let g=`<defs>${COL.map((c,j)=>`<linearGradient id="ca${j}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}" stop-opacity="${j===2?0:.28}"/><stop offset="1" stop-color="${c[0]}" stop-opacity="0"/></linearGradient>`).join("")}</defs>`;
  for(let i=0;i<=4;i++){const v=nice*i,yy=y(v);g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="var(--line)" ${i?'stroke-dasharray="3 5"':""}/><text x="${pl-10}" y="${yy+4}" text-anchor="end" font-size="12" fill="var(--mute)">${esc(eur0(v))}</text>`}
  labels.forEach((l,i)=>{if(n<=12||i%2===0)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${esc(l)}</text>`});
@@ -382,7 +367,7 @@ function chartHover(e){
  const i=Math.max(0,Math.min(n-1,Math.round((px-pl)/((W-pl-pr)/Math.max(1,n-1)))));
  const g=$("cguide");g.setAttribute("x1",x(i));g.setAttribute("x2",x(i));g.setAttribute("opacity",".6");
  chartData.S.forEach((s,j)=>{const c=$("cdot"+j);c.setAttribute("cx",x(i));c.setAttribute("cy",y(s[i]));c.setAttribute("opacity","1")});
- const tip=$("ctip"),keys=["lInc","lDed","lPaid"],cols=["#4f7cff","#9b7bff","#94a3b8"];
+ const tip=$("ctip"),keys=["lInc","lDed","lPaid"],cols=["var(--blue)","#1fa38a","#94a3b8"];
  tip.innerHTML=`<b>${esc(chartData.labels[i])}</b>`+chartData.S.map((s,j)=>`<div><i style="background:${cols[j]}"></i>${esc(t(keys[j]))}: <b style="display:inline">${esc(eur(s[i]))}</b></div>`).join("");
  tip.hidden=false;const box=svg.parentElement.getBoundingClientRect();
  tip.style.left=Math.max(90,Math.min(box.width-90,r.left-box.left+x(i)*(r.width/W)))+"px";
@@ -390,30 +375,7 @@ function chartHover(e){
 }
 $("chart").addEventListener("pointermove",chartHover);
 $("chart").addEventListener("pointerleave",()=>{$("ctip").hidden=true;for(const id of ["cguide","cdot0","cdot1","cdot2"]){const e=$(id);if(e)e.setAttribute("opacity","0")}});
-function drawPie(){
- const svg=$("pie");if(svg.closest("[hidden]"))return;
- const W=svg.clientWidth||360,H=svg.clientHeight||230,rx=Math.min(W*0.42,170),ry=rx*0.5,dep=Math.max(14,rx*0.16),cx=W/2,cy=(H-dep)/2+4;
- svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
- const tot=pieData.reduce((a,x)=>a+x.v,0);
- if(!tot){svg.innerHTML=`<ellipse cx="${cx}" cy="${cy+dep}" rx="${rx}" ry="${ry}" fill="var(--soft)"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="var(--soft)" stroke="var(--line)"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="14" fill="var(--mute)">${esc(t("noCats"))}</text>`;return}
- const big=pieData.reduce((m,x,i)=>x.v>pieData[m].v?i:m,0);
- let a=-Math.PI*0.62;
- const S=pieData.map((x,i)=>{const span=x.v/tot*Math.PI*2,s={...x,a,b:a+span,i};a+=span;const m=(s.a+s.b)/2,k=i===big&&pieData.length>1?rx*0.07:0;s.dx=Math.cos(m)*k;s.dy=Math.sin(m)*k*0.5;s.m=m;return s});
- const P=(s,th,z=0)=>[(cx+s.dx+rx*Math.cos(th)).toFixed(1),(cy+s.dy+ry*Math.sin(th)+z).toFixed(1)];
- const C=(s,z=0)=>[(cx+s.dx).toFixed(1),(cy+s.dy+z).toFixed(1)];
- const front=(s)=>{const out=[],TAU=Math.PI*2;let a0=((s.a%TAU)+TAU)%TAU,b0=a0+(s.b-s.a);for(const [lo,hi] of [[0,Math.PI],[TAU,TAU+Math.PI]]){const x=Math.max(a0,lo),y=Math.min(b0,hi);if(y>x)out.push([x,y])}return out};
- let defs="<defs>",radial="",walls="",tops="",labels="";
- for(const s of S){
-  defs+=`<linearGradient id="pt${s.i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${s.pal[0]}"/><stop offset="1" stop-color="${s.pal[1]}"/></linearGradient>`;
-  for(const th of [s.a,s.b]){const p=P(s,th),q=P(s,th,dep),c=C(s),cd=C(s,dep);radial+=`<path d="M${c} L${p} L${q} L${cd} Z" fill="${s.pal[2]}"/>`}
-  for(const [x,y] of front(s)){const p1=P(s,x),p2=P(s,y),q1=P(s,x,dep),q2=P(s,y,dep);walls+=`<path d="M${p1} A${rx} ${ry} 0 0 1 ${p2} L${q2} A${rx} ${ry} 0 0 0 ${q1} Z" fill="${s.pal[2]}"/>`}
-  const p1=P(s,s.a),p2=P(s,s.b),large=s.b-s.a>Math.PI?1:0;
-  tops+=pieData.length===1?`<ellipse cx="${C(s)[0]}" cy="${C(s)[1]}" rx="${rx}" ry="${ry}" fill="url(#pt${s.i})"/>`:`<path d="M${C(s)} L${p1} A${rx} ${ry} 0 ${large} 1 ${p2} Z" fill="url(#pt${s.i})" stroke="rgba(255,255,255,.35)" stroke-width="1"><title>${esc(s.label)}: ${esc(eur(s.v))}</title></path>`;
-  const pct=s.v/tot;if(pct>=0.07){const lx=cx+s.dx+rx*0.6*Math.cos(s.m),ly=cy+s.dy+ry*0.6*Math.sin(s.m)+5;labels+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="${pct>0.2?16:13}" font-weight="800" fill="#fff" style="paint-order:stroke" stroke="rgba(0,0,0,.18)" stroke-width="2">${Math.round(pct*100)}%</text>`}
- }
- svg.innerHTML=`${defs}</defs><ellipse cx="${cx}" cy="${cy+dep+ry*0.18}" rx="${rx*1.02}" ry="${ry*0.9}" fill="rgba(15,23,42,.10)" filter="blur(6px)"/>${radial}${walls}${tops}${labels}`;
-}
-const chartRO=new ResizeObserver(()=>{drawChart();drawPie();drawSparks()});chartRO.observe($("chart"));chartRO.observe($("pie"));chartRO.observe($("s_inc"));
+const chartRO=new ResizeObserver(()=>{drawChart();drawSparks()});chartRO.observe($("chart"));chartRO.observe($("s_inc"));
 
 /* ---------- duplicate check ---------- */
 const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"");

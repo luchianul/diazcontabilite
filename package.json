@@ -1,6 +1,6 @@
 {
   "name": "diazcomptabilite",
-  "version": "1.50.1",
+  "version": "1.51.0",
   "description": "Scan bills and see what you can deduct as a self-employed person in Belgium",
   "main": "electron/main.js",
   "author": "luchianul",
