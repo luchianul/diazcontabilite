@@ -1,0 +1,490 @@
+{
+ "ro": {
+  "foot": "Facturi din email",
+  "title": "Facturile din email intră singure în Diaz Comptabilité",
+  "lead": "Ghid pas cu pas pentru un PC nou: Diaz Comptabilité citește Gmail-ul firmei la fiecare 10 minute și adaugă singur facturile de la efact, Vivaqua, TotalEnergies și alți furnizori.",
+  "needT": "Ce îți trebuie (cam 10 minute):",
+  "need": [
+   "PC-ul cu Windows pe care e instalat <b>Diaz Comptabilité</b>.",
+   "Adresa de Gmail a firmei și telefonul pe care primești codurile Google."
+  ],
+  "phone": "Telefonul nu citește emailul. Facturile aduse de PC ajung pe telefon prin sincronizare (Wi-Fi sau disc de rețea).",
+  "before": "<b>Înainte:</b> adu întâi datele pe PC-ul nou: Setări → <i>Hard disk în rețea</i> (același folder), sau Backup pe PC-ul vechi + Restaurează pe cel nou. Așa facturile deja importate nu mai vin a doua oară.",
+  "h1": "Fă o parolă de aplicație Google",
+  "p1": "Diaz Comptabilité nu folosește parola ta de Gmail. Folosește o <b>parolă de aplicație</b>: un cod de 16 litere care dă voie doar la citirea emailului. Stă criptată doar pe PC-ul pe care o scrii, deci pe fiecare PC nou o pui din nou.",
+  "steps1": [
+   "Deschide în browser <b>myaccount.google.com</b> și intră cu contul firmei.",
+   "Mergi la <b>Securitate</b> și verifică dacă <b>Verificarea în doi pași</b> e <i>Activată</i>. Dacă nu, activeaz-o: Google îți cere telefonul și îți trimite un cod.",
+   "Deschide <b>myaccount.google.com/apppasswords</b>. Poate îți cere încă o dată parola contului.",
+   "La <i>Numele aplicației</i> scrie <b>Diaz Comptabilité PC</b> și apasă <b>Creează</b>.",
+   "Apare un cod de 16 litere. <b>Copiază-l</b> (Ctrl+C). Spațiile nu contează."
+  ],
+  "mockNote": "Schemă simplificată a paginii Google (nu e o captură reală)",
+  "mockTitle": "Parole pentru aplicații",
+  "mockBtn": "Creează",
+  "mockAfter": "după ce apeși Creează:",
+  "mockCode": "codul tău (exemplu)",
+  "na": "<b>Dacă scrie că „Setarea nu este disponibilă pentru contul tău”</b>, înseamnă că Verificarea în doi pași nu e activă. Activeaz-o (pasul 2) și încearcă din nou.",
+  "h2": "Deschide Setările în Diaz Comptabilité",
+  "p2": "<p><span class=\"num\">1</span>Apasă butonul <b>Setări</b> din colțul din stânga jos.</p><p>Coboară până la cardul <b>Facturi din email (Gmail)</b>.</p>",
+  "h3": "Completează cardul „Facturi din email”",
+  "leg3": [
+   [
+    "2",
+    "<b>Adresa Gmail:</b> adresa firmei."
+   ],
+   [
+    "3",
+    "<b>Parolă de aplicație Google:</b> lipește codul de 16 litere (Ctrl+V). După salvare câmpul arată „salvată”."
+   ],
+   [
+    "4",
+    "<b>Doar emailuri de la:</b> expeditorii de la care vin facturi, <b>separați prin virgulă</b>, ex. <code>efact.be, vivaqua.be, totalenergies.be</code>. E destul ce vine după @."
+   ],
+   [
+    "5",
+    "<b>Importă emailuri de la data:</b> de unde să înceapă, ex. <code>01/01/2026</code>."
+   ],
+   [
+    "6",
+    "<b>Verifică automat la fiecare 10 minute:</b> lasă bifat."
+   ],
+   [
+    "7",
+    "Apasă <b>Salvează și verifică acum</b>."
+   ]
+  ],
+  "tip3": "<b>Cum afli ce să scrii la 4:</b> deschide în Gmail un email cu factură de la furnizor și uită-te la adresa expeditorului, de ex. <code>factures@<b>vivaqua.be</b></code>. Scrie doar partea de după @: <code>vivaqua.be</code>. Când adaugi un expeditor nou, Diaz Comptabilité caută din nou de la data de la 5, fără să dubleze ce ai deja.",
+  "h4": "Verifică rezultatul",
+  "status": "Ultima verificare: 14.12.2026, 19:20:05 — 3 noi",
+  "rows": [
+   [
+    "10 dec.",
+    "Factura 0000016",
+    "inc",
+    "adăugat la Venituri"
+   ],
+   [
+    "11 dec.",
+    "Vivaqua – votre facture",
+    "warn",
+    "citit din PDF → Cheltuieli, verifică"
+   ],
+   [
+    "12 dec.",
+    "TotalEnergies – votre facture est disponible",
+    "",
+    "fără XML sau PDF atașat"
+   ],
+   [
+    "13 dec.",
+    "Orange 2602452835",
+    "",
+    "era deja în listă"
+   ]
+  ],
+  "leg4": [
+   [
+    "8",
+    "Sub butoane vezi <b>ora ultimei verificări</b> și câte facturi noi au venit. Dacă apare un mesaj roșu, vezi tabelul de mai jos."
+   ],
+   [
+    "9",
+    "Deschide <b>Ce s-a întâmplat cu fiecare email</b>. „fără XML sau PDF atașat” înseamnă că furnizorul a trimis doar un link: descarcă PDF-ul din contul tău la el și pune-l din <b>Scanează</b>."
+   ]
+  ],
+  "tip4": "Facturile noi apar și ca mesaj sus în aplicație. La cele citite din PDF verifică totalul și categoria, pentru că sunt citite automat.",
+  "h5": "Dacă ceva nu merge",
+  "th1": "Ce vezi",
+  "th2": "Ce faci",
+  "trouble": [
+   [
+    "Mesaj că <b>adresa sau parola sunt greșite</b>",
+    "Refă parola de aplicație (pasul 1) și lipește-o din nou. Dacă ți-ai schimbat parola de Gmail, parolele de aplicație vechi se opresc."
+   ],
+   [
+    "<b>„0 noi”</b> deși ai facturi în Gmail",
+    "Verifică la 4 că expeditorul e scris exact ca în Gmail și că data de la 5 e înaintea facturilor. Apoi apasă <b>Verifică din nou toate emailurile</b>."
+   ],
+   [
+    "Furnizorul trimite <b>doar link</b>",
+    "Descarcă factura din contul tău la furnizor și adaug-o din <b>Scanează</b>."
+   ],
+   [
+    "Nu vin facturi când PC-ul e oprit",
+    "Normal: verificarea merge doar cu Diaz Comptabilité deschis. Vin toate la următoarea pornire."
+   ],
+   [
+    "Ai două PC-uri",
+    "Lasă verificarea pornită doar pe unul. O factură venită pe amândouă e păstrată o singură dată."
+   ]
+  ],
+  "privacy": "Parola de aplicație e salvată criptat doar pe PC-ul unde o scrii și e folosită doar ca să citească emailurile cu facturi. O poți șterge oricând din myaccount.google.com/apppasswords."
+ },
+ "en": {
+  "foot": "Invoices from email",
+  "title": "Invoices from your email go into Diaz Comptabilité by themselves",
+  "lead": "Step by step on a new PC: every 10 minutes Diaz Comptabilité reads the company Gmail and adds the invoices from efact, Vivaqua, TotalEnergies and other suppliers.",
+  "needT": "What you need (about 10 minutes):",
+  "need": [
+   "The Windows PC with <b>Diaz Comptabilité</b> installed.",
+   "The company Gmail address and the phone that gets your Google codes."
+  ],
+  "phone": "The phone does not read email. Invoices fetched by the PC reach the phone through syncing (Wi-Fi or network drive).",
+  "before": "<b>First:</b> bring your data to the new PC: Settings → <i>Network drive</i> (same folder), or Backup on the old PC + Restore on the new one. That way invoices already imported don't come in twice.",
+  "h1": "Make a Google app password",
+  "p1": "Diaz Comptabilité doesn't use your Gmail password. It uses an <b>app password</b>: a 16-letter code that only allows reading email. It is stored encrypted only on the PC where you type it, so you enter it again on every new PC.",
+  "steps1": [
+   "Open <b>myaccount.google.com</b> in your browser and sign in with the company account.",
+   "Go to <b>Security</b> and check that <b>2-Step Verification</b> is <i>On</i>. If not, turn it on: Google asks for your phone and sends a code.",
+   "Open <b>myaccount.google.com/apppasswords</b>. It may ask for your password once more.",
+   "Under <i>App name</i> type <b>Diaz Comptabilité PC</b> and press <b>Create</b>.",
+   "A 16-letter code appears. <b>Copy it</b> (Ctrl+C). Spaces don't matter."
+  ],
+  "mockNote": "Simplified sketch of the Google page (not a real screenshot)",
+  "mockTitle": "App passwords",
+  "mockBtn": "Create",
+  "mockAfter": "after you press Create:",
+  "mockCode": "your code (example)",
+  "na": "<b>If it says \"The setting you are looking for is not available for your account\"</b>, 2-Step Verification is off. Turn it on (step 2) and try again.",
+  "h2": "Open Settings in Diaz Comptabilité",
+  "p2": "<p><span class=\"num\">1</span>Press the <b>Settings</b> button at the bottom left.</p><p>Scroll down to the <b>Invoices from email (Gmail)</b> card.</p>",
+  "h3": "Fill in the \"Invoices from email\" card",
+  "leg3": [
+   [
+    "2",
+    "<b>Gmail address:</b> the company address."
+   ],
+   [
+    "3",
+    "<b>Google app password:</b> paste the 16-letter code (Ctrl+V). After saving, the field says \"saved\"."
+   ],
+   [
+    "4",
+    "<b>Only emails from:</b> the senders your invoices come from, <b>comma-separated</b>, e.g. <code>efact.be, vivaqua.be, totalenergies.be</code>. The part after @ is enough."
+   ],
+   [
+    "5",
+    "<b>Import emails from:</b> where to start, e.g. <code>01/01/2026</code>."
+   ],
+   [
+    "6",
+    "<b>Check automatically every 10 minutes:</b> leave it ticked."
+   ],
+   [
+    "7",
+    "Press <b>Save and check now</b>."
+   ]
+  ],
+  "tip3": "<b>What to write at 4:</b> open an invoice email from the supplier in Gmail and look at the sender, e.g. <code>factures@<b>vivaqua.be</b></code>. Write only the part after @: <code>vivaqua.be</code>. When you add a new sender, Diaz Comptabilité searches again from the date at 5, without duplicating what you already have.",
+  "h4": "Check the result",
+  "status": "Last check: 14.12.2026, 19:20:05 — 3 new",
+  "rows": [
+   [
+    "10 Dec",
+    "Invoice 0000016",
+    "inc",
+    "added to Income"
+   ],
+   [
+    "11 Dec",
+    "Vivaqua – votre facture",
+    "warn",
+    "read from PDF → Expenses, please check"
+   ],
+   [
+    "12 Dec",
+    "TotalEnergies – votre facture est disponible",
+    "",
+    "no XML or PDF attached"
+   ],
+   [
+    "13 Dec",
+    "Orange 2602452835",
+    "",
+    "already in your list"
+   ]
+  ],
+  "leg4": [
+   [
+    "8",
+    "Under the buttons you see <b>when it last checked</b> and how many new invoices came in. If a red message appears, see the table below."
+   ],
+   [
+    "9",
+    "Open <b>What happened to each email</b>. \"No XML or PDF attached\" means the supplier only sent a link: download the PDF from your account with them and add it from <b>Scan</b>."
+   ]
+  ],
+  "tip4": "New invoices also show as a message at the top of the app. For those read from a PDF, check the total and category, as they are read automatically.",
+  "h5": "If something doesn't work",
+  "th1": "What you see",
+  "th2": "What to do",
+  "trouble": [
+   [
+    "A message that the <b>address or password is wrong</b>",
+    "Make a new app password (step 1) and paste it again. If you changed your Gmail password, old app passwords stop working."
+   ],
+   [
+    "<b>\"0 new\"</b> although Gmail has invoices",
+    "Check at 4 that the sender is written exactly as in Gmail and that the date at 5 is before the invoices. Then press <b>Check all emails again</b>."
+   ],
+   [
+    "The supplier sends <b>only a link</b>",
+    "Download the invoice from your account with the supplier and add it from <b>Scan</b>."
+   ],
+   [
+    "No invoices while the PC is off",
+    "Normal: checking only runs with Diaz Comptabilité open. They all come in the next time it starts."
+   ],
+   [
+    "You have two PCs",
+    "Leave checking on for one of them. An invoice fetched on both is kept only once."
+   ]
+  ],
+  "privacy": "The app password is stored encrypted only on the PC where you type it and is used only to read the emails with invoices. You can delete it at any time at myaccount.google.com/apppasswords."
+ },
+ "fr": {
+  "foot": "Factures par e-mail",
+  "title": "Les factures de votre e-mail arrivent seules dans Diaz Comptabilité",
+  "lead": "Pas à pas sur un nouveau PC : toutes les 10 minutes, Diaz Comptabilité lit le Gmail de l'entreprise et ajoute les factures d'efact, Vivaqua, TotalEnergies et d'autres fournisseurs.",
+  "needT": "Ce qu'il vous faut (environ 10 minutes) :",
+  "need": [
+   "Le PC Windows où <b>Diaz Comptabilité</b> est installé.",
+   "L'adresse Gmail de l'entreprise et le téléphone qui reçoit vos codes Google."
+  ],
+  "phone": "Le téléphone ne lit pas les e-mails. Les factures récupérées par le PC arrivent sur le téléphone par la synchronisation (Wi-Fi ou disque réseau).",
+  "before": "<b>D'abord :</b> amenez vos données sur le nouveau PC : Réglages → <i>Disque réseau</i> (même dossier), ou Sauvegarde sur l'ancien PC + Restaurer sur le nouveau. Ainsi les factures déjà importées n'arrivent pas deux fois.",
+  "h1": "Créez un mot de passe d'application Google",
+  "p1": "Diaz Comptabilité n'utilise pas votre mot de passe Gmail. Il utilise un <b>mot de passe d'application</b> : un code de 16 lettres qui permet seulement de lire les e-mails. Il est chiffré et gardé uniquement sur le PC où vous le saisissez : sur chaque nouveau PC, saisissez-le à nouveau.",
+  "steps1": [
+   "Ouvrez <b>myaccount.google.com</b> dans le navigateur et connectez-vous avec le compte de l'entreprise.",
+   "Allez dans <b>Sécurité</b> et vérifiez que la <b>Validation en deux étapes</b> est <i>Activée</i>. Sinon, activez-la : Google demande votre téléphone et envoie un code.",
+   "Ouvrez <b>myaccount.google.com/apppasswords</b>. Il peut redemander votre mot de passe.",
+   "Dans <i>Nom de l'application</i>, tapez <b>Diaz Comptabilité PC</b> et cliquez sur <b>Créer</b>.",
+   "Un code de 16 lettres apparaît. <b>Copiez-le</b> (Ctrl+C). Les espaces n'ont pas d'importance."
+  ],
+  "mockNote": "Schéma simplifié de la page Google (pas une vraie capture)",
+  "mockTitle": "Mots de passe des applications",
+  "mockBtn": "Créer",
+  "mockAfter": "après avoir cliqué sur Créer :",
+  "mockCode": "votre code (exemple)",
+  "na": "<b>S'il est écrit que « Le paramètre que vous recherchez n'est pas disponible pour votre compte »</b>, la validation en deux étapes n'est pas activée. Activez-la (étape 2) et réessayez.",
+  "h2": "Ouvrez les Réglages dans Diaz Comptabilité",
+  "p2": "<p><span class=\"num\">1</span>Cliquez sur le bouton <b>Réglages</b> en bas à gauche.</p><p>Descendez jusqu'à la carte <b>Factures par e-mail (Gmail)</b>.</p>",
+  "h3": "Remplissez la carte « Factures par e-mail »",
+  "leg3": [
+   [
+    "2",
+    "<b>Adresse Gmail :</b> l'adresse de l'entreprise."
+   ],
+   [
+    "3",
+    "<b>Mot de passe d'application Google :</b> collez le code de 16 lettres (Ctrl+V). Après l'enregistrement, le champ indique « enregistré »."
+   ],
+   [
+    "4",
+    "<b>Seulement les e-mails de :</b> les expéditeurs de vos factures, <b>séparés par des virgules</b>, ex. <code>efact.be, vivaqua.be, totalenergies.be</code>. La partie après @ suffit."
+   ],
+   [
+    "5",
+    "<b>Importer les e-mails depuis :</b> la date de départ, ex. <code>01/01/2026</code>."
+   ],
+   [
+    "6",
+    "<b>Vérifier automatiquement toutes les 10 minutes :</b> laissez coché."
+   ],
+   [
+    "7",
+    "Cliquez sur <b>Enregistrer et vérifier</b>."
+   ]
+  ],
+  "tip3": "<b>Quoi écrire en 4 :</b> ouvrez dans Gmail un e-mail de facture du fournisseur et regardez l'expéditeur, ex. <code>factures@<b>vivaqua.be</b></code>. Écrivez seulement la partie après @ : <code>vivaqua.be</code>. Quand vous ajoutez un expéditeur, Diaz Comptabilité recherche à nouveau depuis la date en 5, sans dupliquer ce que vous avez déjà.",
+  "h4": "Vérifiez le résultat",
+  "status": "Dernière vérification : 14.12.2026, 19:20:05 — 3 nouvelles",
+  "rows": [
+   [
+    "10 déc.",
+    "Facture 0000016",
+    "inc",
+    "ajouté aux Revenus"
+   ],
+   [
+    "11 déc.",
+    "Vivaqua – votre facture",
+    "warn",
+    "lu depuis le PDF → Dépenses, à vérifier"
+   ],
+   [
+    "12 déc.",
+    "TotalEnergies – votre facture est disponible",
+    "",
+    "pas de XML ni de PDF joint"
+   ],
+   [
+    "13 déc.",
+    "Orange 2602452835",
+    "",
+    "déjà dans votre liste"
+   ]
+  ],
+  "leg4": [
+   [
+    "8",
+    "Sous les boutons, vous voyez <b>l'heure de la dernière vérification</b> et le nombre de nouvelles factures. En cas de message rouge, voyez le tableau ci-dessous."
+   ],
+   [
+    "9",
+    "Ouvrez <b>Ce qui s'est passé pour chaque e-mail</b>. « Pas de XML ni de PDF joint » veut dire que le fournisseur n'a envoyé qu'un lien : téléchargez le PDF depuis votre compte chez lui et ajoutez-le via <b>Scanner</b>."
+   ]
+  ],
+  "tip4": "Les nouvelles factures s'affichent aussi en message en haut de l'app. Pour celles lues depuis un PDF, vérifiez le total et la catégorie, car elles sont lues automatiquement.",
+  "h5": "Si quelque chose ne marche pas",
+  "th1": "Ce que vous voyez",
+  "th2": "Que faire",
+  "trouble": [
+   [
+    "Un message disant que <b>l'adresse ou le mot de passe est faux</b>",
+    "Créez un nouveau mot de passe d'application (étape 1) et collez-le à nouveau. Si vous avez changé votre mot de passe Gmail, les anciens mots de passe d'application ne marchent plus."
+   ],
+   [
+    "<b>« 0 nouvelles »</b> alors que Gmail contient des factures",
+    "Vérifiez en 4 que l'expéditeur est écrit exactement comme dans Gmail et que la date en 5 est antérieure aux factures. Puis cliquez sur <b>Revérifier tous les e-mails</b>."
+   ],
+   [
+    "Le fournisseur envoie <b>seulement un lien</b>",
+    "Téléchargez la facture depuis votre compte chez le fournisseur et ajoutez-la via <b>Scanner</b>."
+   ],
+   [
+    "Aucune facture quand le PC est éteint",
+    "Normal : la vérification ne tourne qu'avec Diaz Comptabilité ouvert. Elles arrivent toutes au prochain démarrage."
+   ],
+   [
+    "Vous avez deux PC",
+    "Laissez la vérification active sur un seul. Une facture récupérée sur les deux n'est gardée qu'une fois."
+   ]
+  ],
+  "privacy": "Le mot de passe d'application est chiffré et gardé uniquement sur le PC où vous le saisissez, et sert seulement à lire les e-mails de factures. Vous pouvez le supprimer à tout moment sur myaccount.google.com/apppasswords."
+ },
+ "nl": {
+  "foot": "Facturen uit e-mail",
+  "title": "Facturen uit je e-mail komen vanzelf in Diaz Comptabilité",
+  "lead": "Stap voor stap op een nieuwe pc: elke 10 minuten leest Diaz Comptabilité de Gmail van je bedrijf en voegt het de facturen van efact, Vivaqua, TotalEnergies en andere leveranciers toe.",
+  "needT": "Wat je nodig hebt (ongeveer 10 minuten):",
+  "need": [
+   "De Windows-pc waarop <b>Diaz Comptabilité</b> staat.",
+   "Het Gmail-adres van je bedrijf en de telefoon die je Google-codes ontvangt."
+  ],
+  "phone": "De telefoon leest geen e-mail. Facturen die de pc ophaalt, komen via synchronisatie op de telefoon (wifi of netwerkschijf).",
+  "before": "<b>Eerst:</b> breng je gegevens naar de nieuwe pc: Instellingen → <i>Netwerkschijf</i> (dezelfde map), of Back-up op de oude pc + Herstellen op de nieuwe. Zo komen al geïmporteerde facturen niet dubbel binnen.",
+  "h1": "Maak een Google-app-wachtwoord",
+  "p1": "Diaz Comptabilité gebruikt je Gmail-wachtwoord niet. Het gebruikt een <b>app-wachtwoord</b>: een code van 16 letters die alleen e-mail laat lezen. Het wordt versleuteld bewaard, enkel op de pc waar je het intikt, dus op elke nieuwe pc vul je het opnieuw in.",
+  "steps1": [
+   "Open <b>myaccount.google.com</b> in je browser en meld je aan met het bedrijfsaccount.",
+   "Ga naar <b>Beveiliging</b> en controleer of <b>Verificatie in 2 stappen</b> <i>Aan</i> staat. Zo niet, zet ze aan: Google vraagt je telefoon en stuurt een code.",
+   "Open <b>myaccount.google.com/apppasswords</b>. Misschien vraagt het je wachtwoord nog eens.",
+   "Typ bij <i>Naam van de app</i> <b>Diaz Comptabilité PC</b> en klik op <b>Maken</b>.",
+   "Er verschijnt een code van 16 letters. <b>Kopieer ze</b> (Ctrl+C). Spaties maken niet uit."
+  ],
+  "mockNote": "Vereenvoudigde schets van de Google-pagina (geen echte schermafbeelding)",
+  "mockTitle": "App-wachtwoorden",
+  "mockBtn": "Maken",
+  "mockAfter": "nadat je op Maken klikt:",
+  "mockCode": "jouw code (voorbeeld)",
+  "na": "<b>Staat er \"De instelling die je zoekt, is niet beschikbaar voor je account\"</b>, dan staat verificatie in 2 stappen uit. Zet ze aan (stap 2) en probeer opnieuw.",
+  "h2": "Open de Instellingen in Diaz Comptabilité",
+  "p2": "<p><span class=\"num\">1</span>Klik op de knop <b>Instellingen</b> linksonder.</p><p>Scroll naar de kaart <b>Facturen uit e-mail (Gmail)</b>.</p>",
+  "h3": "Vul de kaart \"Facturen uit e-mail\" in",
+  "leg3": [
+   [
+    "2",
+    "<b>Gmail-adres:</b> het adres van het bedrijf."
+   ],
+   [
+    "3",
+    "<b>Google-app-wachtwoord:</b> plak de code van 16 letters (Ctrl+V). Na het opslaan staat er \"opgeslagen\"."
+   ],
+   [
+    "4",
+    "<b>Enkel e-mails van:</b> de afzenders van je facturen, <b>gescheiden door komma's</b>, bv. <code>efact.be, vivaqua.be, totalenergies.be</code>. Het deel na @ volstaat."
+   ],
+   [
+    "5",
+    "<b>E-mails importeren vanaf:</b> waar het moet beginnen, bv. <code>01/01/2026</code>."
+   ],
+   [
+    "6",
+    "<b>Automatisch elke 10 minuten controleren:</b> aangevinkt laten."
+   ],
+   [
+    "7",
+    "Klik op <b>Opslaan en nu controleren</b>."
+   ]
+  ],
+  "tip3": "<b>Wat je bij 4 schrijft:</b> open in Gmail een factuurmail van de leverancier en kijk naar de afzender, bv. <code>factures@<b>vivaqua.be</b></code>. Schrijf alleen het deel na @: <code>vivaqua.be</code>. Voeg je een nieuwe afzender toe, dan zoekt Diaz Comptabilité opnieuw vanaf de datum bij 5, zonder te verdubbelen wat je al hebt.",
+  "h4": "Controleer het resultaat",
+  "status": "Laatste controle: 14.12.2026, 19:20:05 — 3 nieuw",
+  "rows": [
+   [
+    "10 dec.",
+    "Factuur 0000016",
+    "inc",
+    "toegevoegd aan Inkomsten"
+   ],
+   [
+    "11 dec.",
+    "Vivaqua – votre facture",
+    "warn",
+    "gelezen uit pdf → Uitgaven, controleer"
+   ],
+   [
+    "12 dec.",
+    "TotalEnergies – votre facture est disponible",
+    "",
+    "geen xml of pdf als bijlage"
+   ],
+   [
+    "13 dec.",
+    "Orange 2602452835",
+    "",
+    "stond al in je lijst"
+   ]
+  ],
+  "leg4": [
+   [
+    "8",
+    "Onder de knoppen zie je <b>wanneer de laatste controle was</b> en hoeveel nieuwe facturen er kwamen. Verschijnt er een rode melding, kijk dan in de tabel hieronder."
+   ],
+   [
+    "9",
+    "Open <b>Wat er met elke e-mail gebeurde</b>. \"Geen xml of pdf als bijlage\" betekent dat de leverancier alleen een link stuurde: download de pdf uit je account bij hen en voeg ze toe via <b>Scannen</b>."
+   ]
+  ],
+  "tip4": "Nieuwe facturen verschijnen ook als melding bovenaan de app. Controleer bij facturen uit een pdf het totaal en de categorie, want ze worden automatisch gelezen.",
+  "h5": "Als iets niet werkt",
+  "th1": "Wat je ziet",
+  "th2": "Wat je doet",
+  "trouble": [
+   [
+    "Een melding dat <b>adres of wachtwoord fout is</b>",
+    "Maak een nieuw app-wachtwoord (stap 1) en plak het opnieuw. Heb je je Gmail-wachtwoord gewijzigd, dan werken oude app-wachtwoorden niet meer."
+   ],
+   [
+    "<b>\"0 nieuw\"</b> terwijl Gmail facturen bevat",
+    "Controleer bij 4 dat de afzender precies zoals in Gmail geschreven is en dat de datum bij 5 vóór de facturen ligt. Klik dan op <b>Alle e-mails opnieuw controleren</b>."
+   ],
+   [
+    "De leverancier stuurt <b>alleen een link</b>",
+    "Download de factuur uit je account bij de leverancier en voeg ze toe via <b>Scannen</b>."
+   ],
+   [
+    "Geen facturen als de pc uit staat",
+    "Normaal: controleren gebeurt alleen met Diaz Comptabilité open. Ze komen allemaal binnen bij de volgende start."
+   ],
+   [
+    "Je hebt twee pc's",
+    "Laat het controleren op één ervan aan. Een factuur die op beide binnenkomt, wordt maar één keer bewaard."
+   ]
+  ],
+  "privacy": "Het app-wachtwoord wordt versleuteld bewaard, enkel op de pc waar je het intikt, en dient alleen om de e-mails met facturen te lezen. Je kunt het altijd verwijderen op myaccount.google.com/apppasswords."
+ }
+}

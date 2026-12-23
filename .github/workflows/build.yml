@@ -1,0 +1,81 @@
+name: Build exe and apk
+
+# All build steps live in scripts/ci-*.sh, so they can change without editing this file.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build Windows app
+        shell: bash
+        run: bash scripts/ci-windows.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diazcomptabilite-windows
+          path: dist/release/*
+          if-no-files-found: error
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Build apk
+        run: bash scripts/ci-android.sh
+        env:
+          ANDROID_DEBUG_KEYSTORE: ${{ secrets.ANDROID_DEBUG_KEYSTORE }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diazcomptabilite-android
+          path: dist/release/*
+          if-no-files-found: error
+
+  release:
+    # every build of main becomes the release for the version in package.json
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - id: v
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.v.outputs.version }}
+          name: Diaz Comptabilité ${{ steps.v.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          overwrite_files: true
+          files: out/*
+          body: |
+            **Windows:** `DiazComptabilite-Setup-*.exe` installs the app and keeps it updated by itself; `DiazComptabilite-Portable-*.exe` runs without installing.
+            **Android:** `DiazComptabilite-*.apk` — open it on the phone. After that, updates come by themselves.
+            The `latest.yml` and `diazcomptabilite-web-*.zip` files are used by the automatic updates.
+      - name: Keep only the newest 4 versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release list -R "$GITHUB_REPOSITORY" -L 200 --json tagName -q '.[4:][].tagName' | xargs -r -n1 gh release delete -R "$GITHUB_REPOSITORY" --cleanup-tag -y

@@ -1,0 +1,63 @@
+/* Diaz Comptabilité – shared storage in your own Google Drive.
+   Keeps the app's data and the invoice files in the "DiazComptabilite" folder of the Google account
+   that deploys this script. Only someone who knows the password below can read or write. */
+const PASSWORD = "__PASSWORD__";
+
+const DATA = "diazcomptabilite-data.json";
+function root_() { const it = DriveApp.getFoldersByName("DiazComptabilite"); return it.hasNext() ? it.next() : DriveApp.createFolder("DiazComptabilite"); }
+function sub_(f, n) { const it = f.getFoldersByName(n); return it.hasNext() ? it.next() : f.createFolder(n); }
+function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function find_(folder, id) { const it = folder.searchFiles('title contains "' + id + '__"'); while (it.hasNext()) { const f = it.next(); if (f.getName().indexOf(id + "__") === 0) return f; } return null; }
+
+function doGet() { return out_({ app: "diazcomptabilite", ok: true }); }
+
+function doPost(e) {
+  let b;
+  try { b = JSON.parse(e.postData.contents); } catch (x) { return out_({ error: "bad request" }); }
+  if (!PASSWORD || PASSWORD.indexOf("__") === 0 || b.key !== PASSWORD) return out_({ error: "password" });
+  const lock = LockService.getScriptLock();
+  lock.waitLock(25000);
+  try {
+    const f = root_(), P = PropertiesService.getScriptProperties(), ver = Number(P.getProperty("ver") || 0);
+    if (b.op === "get") {
+      const it = f.getFilesByName(DATA);
+      if (!it.hasNext()) return out_({ state: null, ver: ver });
+      const j = JSON.parse(it.next().getBlob().getDataAsString());
+      return out_({ state: j.state || null, ver: ver });
+    }
+    if (b.op === "put") {
+      if (b.ver !== undefined && Number(b.ver) !== ver) return out_({ conflict: true, ver: ver });
+      const txt = JSON.stringify({ app: "diazcomptabilite", saved: new Date().toISOString(), state: b.state });
+      const it = f.getFilesByName(DATA);
+      if (it.hasNext()) it.next().setContent(txt); else f.createFile(DATA, txt, "application/json");
+      // one copy a day, in case something goes wrong
+      const day = Utilities.formatDate(new Date(), "Europe/Brussels", "yyyy-MM-dd"), bk = sub_(f, "backups"), name = "diazcomptabilite-" + day + ".json";
+      if (!bk.getFilesByName(name).hasNext()) bk.createFile(name, txt, "application/json");
+      P.setProperty("ver", String(ver + 1));
+      return out_({ ok: true, ver: ver + 1 });
+    }
+    const docs = sub_(f, "facturi");
+    if (b.op === "docList") {
+      const ids = [], it = docs.getFiles();
+      while (it.hasNext()) { const m = it.next().getName().match(/^(\d+)__/); if (m) ids.push(Number(m[1])); }
+      return out_({ ids: ids });
+    }
+    if (b.op === "docGet") {
+      const x = find_(docs, Number(b.id));
+      if (!x) return out_({ doc: null });
+      const blob = x.getBlob(), type = x.getMimeType(), name = x.getName().replace(/^\d+__/, "");
+      if (/xml/.test(type) || /\.xml$/i.test(name)) return out_({ doc: { name: name, type: "application/xml", text: blob.getDataAsString() } });
+      return out_({ doc: { name: name, type: type, b64: Utilities.base64Encode(blob.getBytes()) } });
+    }
+    if (b.op === "docPut") {
+      const id = Number(b.id), d = b.doc || {};
+      if (!id) return out_({ error: "id" });
+      const old = find_(docs, id); if (old) old.setTrashed(true);
+      const name = id + "__" + String(d.name || "factura").replace(/[\\/:*?"<>|]/g, "_").slice(0, 120);
+      const blob = d.text != null ? Utilities.newBlob(d.text, "application/xml", name) : Utilities.newBlob(Utilities.base64Decode(d.b64 || ""), d.type || "application/pdf", name);
+      docs.createFile(blob);
+      return out_({ ok: true });
+    }
+    return out_({ error: "op" });
+  } finally { lock.releaseLock(); }
+}

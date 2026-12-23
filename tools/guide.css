@@ -1,0 +1,26 @@
+
+@page{size:A4;margin:16mm 15mm 18mm}
+*{box-sizing:border-box}
+body{font:11pt/1.5 "Inter","DejaVu Sans",sans-serif;color:#141a26;margin:0}
+h1{font-size:25pt;line-height:1.1;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-size:15pt;margin:22px 0 8px;padding-top:6px;border-top:2px solid #e6eaf2;break-after:avoid}
+h2 b{display:inline-block;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#4f7cff,#9b7bff);color:#fff;text-align:center;line-height:28px;font-size:12pt;margin-right:8px}
+.lead{font-size:12pt;color:#454f63;margin:0 0 12px}
+.box{background:#f1f4fa;border-radius:12px;padding:10px 14px;margin:10px 0;break-inside:avoid}
+.warn{background:#fff4dc}
+ol,ul{margin:6px 0;padding-left:22px}li{margin:4px 0}
+img.shot{width:88%;display:block;margin-left:auto;margin-right:auto;border-radius:12px;border:1px solid #dde2ec;margin:8px 0;break-inside:avoid}
+.two{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start;break-inside:avoid}
+.two img{width:150px;border-radius:12px;border:1px solid #dde2ec}
+.num{display:inline-block;min-width:22px;height:22px;border-radius:50%;background:#e5476f;color:#fff;font-weight:800;font-size:10pt;text-align:center;line-height:22px;margin-right:6px}
+.legend li{list-style:none;margin:7px 0;padding-left:0}.legend{padding-left:0}
+code{background:#eef1f6;border-radius:6px;padding:1px 6px;font-size:10.5pt}
+.mock{border:1px solid #cfd6e3;border-radius:12px;padding:12px 14px;margin:8px 0;background:#fff;break-inside:avoid}
+.mock .t{font-size:9pt;color:#7a8396;margin-bottom:6px}
+.mock .f{display:flex;gap:10px;align-items:center;margin:6px 0}
+.mock .in{flex:1;border:1px solid #b9c2d3;border-radius:8px;padding:6px 10px;color:#141a26}
+.mock .bt{background:#1a73e8;color:#fff;border-radius:18px;padding:6px 16px;font-weight:600}
+.mock .pw{font:600 14pt monospace;letter-spacing:2px;background:#f6f8fb;border-radius:8px;padding:8px 12px;display:inline-block}
+table{width:100%;border-collapse:collapse;font-size:10.5pt;margin-top:6px}td,th{text-align:left;padding:7px 8px;border-bottom:1px solid #e6eaf2;vertical-align:top}th{background:#f1f4fa}
+.small{font-size:9.5pt;color:#667085}
+.pb{break-before:page}
